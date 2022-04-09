@@ -1,0 +1,238 @@
+Hands on Whole Genome Shotgun metagenomics: Pre-processing and de novo assembly
+
+Instructor: Alberto López Bueno
+Master´s Degree in Bioinformatics and Computational Biology
+Course: 2019-20
+alberto.lopez@uam.es
+
+Tutorial on Whole Genome Shotgun sequencing and de novo assembly
+
+1. Pre-processing
+1.1. Download ECTV-N_50k.zip file from Moodle/Unit 3
+1.2. Move this file to the folder /home/metag19/Documentos/unit_3 before unzipping:
+
+~/Descargas$ mv ECTV_N_50k.zip ../Documentos/unit_3/ 
+~/Documentos/unit_3$ unzip ECTV_N_50k.zip
+
+1.3. Repeat the same with Virome1.zip and ECTV-Moscow_ReferenceGenome (the latter is not compressed).
+
+1.4. Count the number of reads in ECTV-N_Illumina_R1_50k.fastq:
+~/Documentos/unit_3$ head ECTV-N*fastq
+==> ECTV-N_Illumina_R1_50k.fastq <==
+@HWUSI-EAS1752R:23:FC62KHPAAXX:6:3:3542:1008 1:N:0:GCCAAT
+NGGATCTCCGATTTCTTTACGATATGGATCTATACCGGACGAATTAATAAACAAACATCCAAAAAAATATGGAATT
++HWUSI-EAS1752R:23:FC62KHPAAXX:6:3:3542:1008 1:N:0:GCCAAT
+#*(.(,+,,+@@@@@@222@@@@@@@@:@@@@@@@:::<<71757<<:<:22@222:@@@8518500000:::8:5
+@HWUSI-EAS1752R:23:FC62KHPAAXX:6:3:3893:1011 1:N:0:GCCAAT
+
+~/Documentos/unit_3$ grep -c "@HWUSI-EAS1752R" ECTV-N*fastq
+ECTV-N_Illumina_R1_50k.fastq:50000
+ECTV-N_Illumina_R2_50k.fastq:50000 
+
+1.5. Check sequence quality with “fastqc”. This tool is already installed in your VB
+~/Documentos/unit_3$ mkdir ECTV-N_Quality
+~/Documentos/unit_3$ fastqc ECTV-N_Illumina_R1_50k.fastq -o ECTV-N_Quality/
+~/Documentos/unit_3$ fastqc ECTV-N_Illumina_R2_50k.fastq -o ECTV-N_Quality/
+
+1.6. Open the .html file to get information about the number of sequences, the length the %CGs and the average quality, and write down at your own computer these data (Excel or LibreOffice )
+ 
+ 
+ 
+
+1.7. Replace spaces in the header by underscores (Some of the programs we are going to use, cut the headers after the first space so we can´t distinguish between R1 and R2)
+
+~/Documentos/unit_3$ head -n 1 ECTV-N*fastq
+==> ECTV-N_Illumina_R1_50k.fastq <==
+@HWUSI-EAS1752R:23:FC62KHPAAXX:6:3:3542:1008 1:N:0:GCCAAT
+==> ECTV-N_Illumina_R2_50k.fastq <==
+@HWUSI-EAS1752R:23:FC62KHPAAXX:6:3:3542:1008 2:N:0:GCCAAT
+
+We can fix this problem in bash just replacing the spaces by underscores using sed command:
+ 
+~/Documentos/unit_3$ cat ECTV-N_Illumina_R1_50k.fastq | sed 's/ /_/g' > ECTV-N_Illumina_R1_50k_.fastq
+~/Documentos/unit_3$ cat ECTV-N_Illumina_R2_50k.fastq | sed 's/ /_/g' > ECTV-N_Illumina_R2_50k_.fastq
+
+~/Documentos/Unit_3$ head -n 1 ECTV-N*_.fastq
+==> ECTV-N_Illumina_R1_50k_.fastq <==
+@HWUSI-EAS1752R:23:FC62KHPAAXX:6:3:3542:1008_1:N:0:GCCAAT
+==> ECTV-N_Illumina_R2_50k_.fastq <==
+@HWUSI-EAS1752R:23:FC62KHPAAXX:6:3:3542:1008_2:N:0:GCCAAT
+
+1.8. Trimming of poor-quality ends and short sequences (Trimmomatic) and removal of
+reads aligning to the human and phiX174 genomes (bowtie2). The later one is a
+contaminant used as spike by Illumina kits to control quality of the sequencing process.
+
+-Trimmomatic manual:
+http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf (or google trimmomatic manual or type trimmomatic -h)
+
+~/Documentos/unit_3$  trimmomatic PE -phred33 ECTV-N_Illumina_R1_50k_.fastq ECTV-N_Illumina_R2_50k_.fastq output_forward_paired.fq output_forward_unpaired.fq output_reverse_paired.fq output_reverse_unpaired.fq SLIDINGWINDOW:4:20 MINLEN:70
+
+Please, look at the meaning of the parameters: SLIDINGWINDOW and MINLEN in the manual. 
+
+Now check the number of high-quality paired-end reads selected in this pre-processing step and compare their quality profile with that of the input:
+
+~/Documentos/unit_3$   grep -c "@HWUSI-EAS1752R" output*fq
+output_forward_paired.fq:41996
+output_forward_unpaired.fq:4107
+output_reverse_paired.fq:41996
+output_reverse_unpaired.fq:1791
+
+
+
+~/Documentos/unit_3$   fastqc output_forward_paired.fq
+~/Documentos/unit_3$   fastqc output_reverse_paired.fq
+
+ 
+ 
+
+-Bowtie2 manual:
+http://bowtie-bio.sourceforge.net/bowtie2/manual.shtml (or google bowtie2 manual, or type bowtie2 -h)
+
+ 
+We are going to prepare an index for bowtie2 mapping with the human genome (GRCh38) and the phix174 viral genome. The former is already in the VM (~Documentos/unit_3/GCF_000001405.39_GRCh38.p13_cds_from_genomic.fna) and the viral genome can be downloaded from Moodle (unit_3/phix174Genome.fasta).
+
+GCF_000001405.39_GRCh38.p13_cds_from_genomic.fna is a multifasta file with the sequence of than 120000 human coding sequences. These sequences contain line breaks every 60 nucleotides. To remove lines breaks and get one line per fasta sequence we can use the next command line found by googling “one line multifasta file” 
+
+awk '/^>/ {printf("\n%s\n",$0);next; } { printf("%s",$0);}  END {printf("\n");}' < GCF_000001405.39_GRCh38.p13_cds_from_genomic.fna > HumanGenome_ONELINE.fasta
+
+Making an INDEX of this file takes a lot of time. So, we are going to make a reduced version of the human genome with only the first 2000 human coding sequences.
+ 
+~/Documentos/unit_3$ head -n 4000 HumanGenome_ONELINE.fasta > HumanGenome2k.fasta
+
+Join both fasta-files by using the “cat” command
+
+~/Documentos/unit_3$ cat phix174Genome.fasta HumanGenome2k.fasta > Human-phiX174.fasta
+
+Build an INDEX in Bowtie2 with this contaminant genomes
+~/Documentos/unit_3$  bowtie2-build Human-phiX174.fasta Human-phiX174INDEX
+
+And align high quality ECTV reads against this INDEX 
+~/Documentos/unit_3$  bowtie2 -x Human-phiX174INDEX -1 output_forward_paired.fq -2 output_reverse_paired.fq --un-conc ./
+
+Look at the bowtie2 usage and the meaning of the parameter --un-conc
+
+We can change the name of the Bowtie2 output files:
+~/Documentos/unit_3$  mv un-conc-mate.1 ECTV_Quality_R1.fastq
+~/Documentos/unit_3$  mv un-conc-mate.2 ECTV_Quality_R2.fastq
+
+Count the remaining reads:
+~/Documentos/unit_3$ grep -c "@HWUSI-EAS1752R" *fastq
+ECTV-N_Illumina_R1_50k_.fastq:50000
+ECTV-N_Illumina_R2_50k_.fastq:50000
+ECTV_Quality_R1.fastq:41963
+ECTV_Quality_R2.fastq:41963
+
+Write down the remaining number of reads after trimming and after decontamination (by bowtie2 alignment against human and phX174 genomes) in the Excel or LibreOffice table. Write down also the parameters of length and mean quality after trimming. 
+
+2.12.  Check the quality of remaining paired-end reads with fastqc tool. We should see an increase in the quality after trimming poor-quality 3´ends.
+
+ 
+ 
+
+
+
+
+2.- De novo assembly with Spades
+
+We are going to use SPades, one of the most popular de bruijn graph de novo assemblers. This program has been already installed in the VB the program. You can get the manual here: http://cab.spbu.ru/files/release3.12.0/manual.html, or by typing “Spades manual” in google.
+
+By typing spades.py -h, we will print the help and we can see the multiple options:
+--sc is for single cell data, --meta is for metagenomics data sets (we can run also metaspades.py which is exactly the same), --rna is for RNA-Seq …, -k flag is the kmer length which must be provided. We can put one kmer or a list of k-mer sizes separated by commas. (all values must be odd numbers bellow 127 and listed in ascending order). 
+
+2.1. Run Spades (usage: spades.py [options] -1 <input forward filename> -2 <input reverse filename>  -o <output_dir>) with the high-quality and free of known contaminants reads.
+
+~/Documentos/unit_3$ spades.py -1 ECTV_Quality_R1.fastq -2 ECTV_Quality_R2.fastq --sc -k 25 -o Spades-ECTV25 
+
+======= SPAdes pipeline finished.
+SPAdes log can be found here: /home/microbioinf/Documentos/Tema_4a/kneaddataECTV_out/ECTV-Assembly/spades.log
+Thank you for using SPAdes!
+
+If we do not provide a list of kmers, the program will select automatically three of them based on average reads length.
+
+The program does not only make de novo assembly but also run an error correction tool for Illumina sequences (BayesHammer)
+
+ 
+
+If we run spades with the flag --careful, Spades will also run MismatchCorrector, a post processing tool which uses BWA tool. This flag is only recommended for assembly of small genomes.
+
+
+2.2. Check the number of contigs and scaffolds:
+
+~/Documentos/unit_3/Spades-ECTV25 $ grep -c ">" *fasta
+before_rr.fasta:41
+contigs.fasta:22
+scaffolds.fasta:19
+…and look for the length and coverage in the headers:
+
+~/Documentos/unit_3/Spades-ECTV25 $ grep ">" -m 8 contigs.fasta 
+>NODE_1_length_61627_cov_16.136024
+>NODE_2_length_37406_cov_14.491584
+>NODE_3_length_35119_cov_16.619741
+>NODE_4_length_23130_cov_14.144966
+>NODE_5_length_14681_cov_16.895125
+>NODE_6_length_12066_cov_15.782063
+>NODE_7_length_9054_cov_26.310456
+>NODE_8_length_1060_cov_59.155122
+
+~/Documentos/unit_3/Spades-ECTV25 $ grep ">" -m 8 scaffolds.fasta 
+>NODE_1_length_61627_cov_16.136024
+>NODE_2_length_60827_cov_14.296881
+>NODE_3_length_47271_cov_16.363811
+>NODE_4_length_14681_cov_16.895125
+>NODE_5_length_9054_cov_26.310456
+>NODE_6_length_1060_cov_59.155122
+>NODE_7_length_945_cov_8.277551
+>NODE_8_length_294_cov_3.567568
+
+2.3. We can check the region where two contigs are joined into a scaffold with a grep to “NN”
+
+~/Documentos/unit_3/Spades-ECTV25 $ grep "NN" *fasta
+scaffolds.fasta:ACCTCAAAAAATTTGTTAATAATGGTATCTTNNNNNNNNNNTATGAATACAAAAGAATTG
+scaffolds.fasta:TTTACTATCTGNNNNNNNNNNAAGGTTGTAACATTTTATTACCGTGTGGGATATTAATTT
+scaffolds.fasta:AGATAANNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN
+
+2.4. Repeat at least twice the assembly with other kmers of your choice but indicating a different output to avoid overwriting.
+
+2.5. Now repeat the assembly without the -k flag.
+
+~/Documentos/unit_3 $ spades.py -1 ECTV_Quality_R1.fastq -2 ECTV_Quality_R2.fastq --sc -o Spades-ECTV
+
+3. Quast comparison of assembly strategies. 
+For comparison of genome assembly outputs, we are going to use QUAST: http://quast.sourceforge.net/docs/manual.html (or google QUAST manual). This tool provides different metrics of comparison among assemblies in pdf or html files.
+
+3.1. First copy all contigs and scaffolds altogether into the same folder but with different names to avoid overwriting
+~/Documentos/unit_3 $ cp Spades-ECTV25/contigs.fasta ./contigs25.fasta
+~/Documentos/unit_3 $ cp Spades-ECTV25/ scaffolds.fasta ./ scaffolds25.fasta
+~/Documentos/unit_3 $ cp Spades-ECTVxx/contigs.fasta ./contigsxx.fasta
+~/Documentos/unit_3 $ cp Spades-ECTVxx/ scaffolds.fasta ./ scaffoldsxx.fasta
+
+3.2. Run quast
+QUAST draws plots in two formats: HTML and PDF. We can provide a related genome as reference. This is not possible for metagenomes.
+
+~/Documentos/unit_3 $  quast contigs* scaffolds* -R ECTV-MoscowGenome.fasta
+
+3.3. Look at the metrics in the files from the output folder and discuss which
+kmer values gives the best results.
+
+~/Documentos/unit_3/quast_results/latest$ less report.txt
+
+ 
+Explore other output files.
+
+3.4. Add some of the metrics (number of contigs, max contig size, average contig size,
+N50, total genome length…) to the Excel or LibreOffice document.
+ 
+HOMEWORK
+
+1.-Repeat the tutorial step by step with a viral metagenome from a human saliva sample (Virome1_100k in Unit 3 of Moodle). Create a LibreOffice document with any relevant information of each step.
+
+Note 1: check the format of the headers in the fastq files and remove spaces if necessary.
+
+Note 2: in the trimming step, modify the MINLEN argument considering the original read length. Consider that reads with a minimum of 50% of the average original size are ok for subsequent analyses.
+
+Note 3: try to optimize de novo assembly using metaspades.py and comparing at least 3 kmer strategies with QUAST. Importantly, you do not have a reference genome for a metagenome.
+
+2.-Write a brief summary in two pages English or in Spanish describing
+the bioinformatic pipeline you have followed (trimming, decontamination, improve in quality, number of reads remove in each step…). Compare different de novo assemblies on the basis of the obtained metrics.
+
+3.-Prepare a unique pdf document with the summary and conclusions, two relevant pictures of the results obtained (quality, quast comparison or others…) and a table with any relevant data. Submit this document as a task to Moodle/Unit3 before 7th May.
