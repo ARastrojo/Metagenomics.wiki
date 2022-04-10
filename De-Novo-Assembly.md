@@ -8,11 +8,11 @@ To learn the basis of _de novo_ assembly we are going to use a small dataset to 
 
 1.2. Move this file to the folder /home/${USER}/Documents/unit_3
 
-'''
+```
 mkdir -p /home/${USER}/Documents/unit_3
 mv /home/${USER}/ECTV_reasd.gz /home/${USER}/Documents/unit_3
 tar -xzf ECTV_reasd.gz
-'''
+```
 
 ~/Descargas$ mv ECTV_N_50k.zip ../Documentos/unit_3/ 
 ~/Documentos/unit_3$ unzip ECTV_N_50k.zip
