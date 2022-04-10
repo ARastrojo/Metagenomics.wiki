@@ -1,15 +1,8 @@
-Hands on Whole Genome Shotgun metagenomics: Pre-processing and de novo assembly
+# Tutorial on Whole Genome Shotgun sequencing and de novo assembly
 
-Instructor: Alberto López Bueno
-Master´s Degree in Bioinformatics and Computational Biology
-Course: 2019-20
-alberto.lopez@uam.es
-
-Tutorial on Whole Genome Shotgun sequencing and de novo assembly
-
-1. Pre-processing
-1.1. Download ECTV-N_50k.zip file from Moodle/Unit 3
-1.2. Move this file to the folder /home/metag19/Documentos/unit_3 before unzipping:
+## 1. Pre-processing
+### 1.1. Download ECTV-N_50k.zip file from Moodle/Unit 3
+### 1.2. Move this file to the folder /home/metag19/Documentos/unit_3 before unzipping:
 
 ~/Descargas$ mv ECTV_N_50k.zip ../Documentos/unit_3/ 
 ~/Documentos/unit_3$ unzip ECTV_N_50k.zip
