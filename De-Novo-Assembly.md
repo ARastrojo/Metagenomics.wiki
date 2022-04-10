@@ -1,7 +1,6 @@
-# Tutorial on Whole Genome Shotgun sequencing and de novo assembly
 # _De Novo_ Assembly tutorial
 
-To learn the basis of _de novo_ assembly we are going to use a small dataset to reduce computational requirements and to speed up the  process. 
+To learn the basis of _de novo_ assembly we are going to use a small dataset to reduce computational requirements and to speed up the  process. Specifically, we are going to use a subset (50k paired reads) of the reads obtained from _Ectromelia virus_ genome sequencing. Therefore, in our example dataset we should expect a single genome
 
 ## 1. Pre-processing
 ### 1.1. Download ECTV_reasd.gz file from Moodle/Unit_3
