@@ -6,7 +6,7 @@ To learn the basis of _de novo_ assembly we are going to use a small dataset to 
 
 ### 1.1. Download dataset
 
-Download ECTV_reads.zip file from Moodle/Unit_3 or use this [link](https://dauam-my.sharepoint.com/:u:/g/personal/alberto_rastrojo_uam_es/EQVJCMSsshpPgNvSkDa1RSsBLcHijyDq3wpJSHZr-uCWLQ?e=BfMXOs):
+Download ECTV_reads.zip file from Moodle/Unit_3 or use this [link](https://dauam-my.sharepoint.com/:u:/g/personal/alberto_rastrojo_uam_es/EQVJCMSsshpPgNvSkDa1RSsBLcHijyDq3wpJSHZr-uCWLQ?e=LkuTYX):
 
 ```
 mkdir -p /home/${USER}/Documents/unit_3
