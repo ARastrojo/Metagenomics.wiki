@@ -19,10 +19,10 @@ unzip ECTV_reads.zip
 
 It is very recomended to check the integrity of the files we have just downloaded
 
-|File|MD5|
-|...|...|
-|ECTV_R1.fastq|fa3e37e336213d01d927df2a4f0aea12|
-|ECTV_R2.fastq||8a569dc04acc87067d33d3d58b26dd6d|
+| File |MD5 |
+|......|......|
+| ECTV_R1.fastq |fa3e37e336213d01d927df2a4f0aea12 |
+| ECTV_R2.fastq |8a569dc04acc87067d33d3d58b26dd6d |
 
 
 ~/Descargas$ mv ECTV_N_50k.zip ../Documentos/unit_3/ 
