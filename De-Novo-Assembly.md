@@ -1,7 +1,7 @@
 # Tutorial on Whole Genome Shotgun sequencing and de novo assembly
 # De Novo Assembly tutorial
 
-To learn the basis of __de novo__ assembly
+To learn the basis of _de novo_ assembly
 
 
 ## 1. Pre-processing
