@@ -1,8 +1,7 @@
 # Tutorial on Whole Genome Shotgun sequencing and de novo assembly
-# De Novo Assembly tutorial
+# _De Novo_ Assembly tutorial
 
-To learn the basis of _de novo_ assembly
-
+To learn the basis of _de novo_ assembly we are going to use a small dataset to reduce computational requirements and to speed up the  process. 
 
 ## 1. Pre-processing
 ### 1.1. Download ECTV_reasd.gz file from Moodle/Unit_3
