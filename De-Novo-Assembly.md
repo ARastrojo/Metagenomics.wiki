@@ -4,15 +4,31 @@ To learn the basis of _de novo_ assembly we are going to use a small dataset to 
 
 ## 1. Pre-processing
 
-1.1. Download ECTV_reasd.gz file from Moodle/Unit_3
+### 1.1. Download dataset
 
-1.2. Move this file to the folder /home/${USER}/Documents/unit_3
+Download ECTV_reads.zip file from Moodle/Unit_3:
 
 ```
 mkdir -p /home/${USER}/Documents/unit_3
-mv /home/${USER}/ECTV_reasd.gz /home/${USER}/Documents/unit_3
-tar -xzf ECTV_reasd.gz
+mv /home/${USER}/Downloads/ECTV_reads.zip /home/${USER}/Documents/unit_3
+cd /home/${USER}/Documents/unit_3
+unzip ECTV_reads.zip
 ```
+
+Or use this [link](https://dauam-my.sharepoint.com/:u:/g/personal/alberto_rastrojo_uam_es/EQVJCMSsshpPgNvSkDa1RSsBLcHijyDq3wpJSHZr-uCWLQ?e=BfMXOs):
+
+```
+mkdir -p /home/${USER}/Documents/unit_3
+cd /home/${USER}/Documents/unit_3
+wget https://dauam-my.sharepoint.com/:u:/g/personal/alberto_rastrojo_uam_es/EQVJCMSsshpPgNvSkDa1RSsBLcHijyDq3wpJSHZr-uCWLQ?e=BfMXOs
+unzip ECTV_reads.zip
+```
+
+
+
+1.2 Counting the number of reads and checking file integrity
+
+
 
 ~/Descargas$ mv ECTV_N_50k.zip ../Documentos/unit_3/ 
 ~/Documentos/unit_3$ unzip ECTV_N_50k.zip
