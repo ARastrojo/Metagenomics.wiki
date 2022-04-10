@@ -15,18 +15,34 @@ cd /home/${USER}/Documents/unit_3
 unzip ECTV_reads.zip
 ```
 
-1.2 Counting the number of reads and checking file integrity
+### 1.2 Checking file integrity
 
-It is very recomended to check the integrity of the files we have just downloaded
+It is very recomended to check the integrity of the files we have just downloaded. [MD5sum](https://en.wikipedia.org/wiki/Md5sum) and other more recent programs ([SHA1sum](https://en.wikipedia.org/wiki/Sha1sum)) are algorithms that ["transform"](https://en.wikipedia.org/wiki/Cryptographic_hash_function) the content of file to a short chain of  characters (hashes). Hashes do not change unless the content of the files were modified (the name of the file is not relevant). Therefore, it is very common that databases or sequencing facilities provide MD5 hashes to the users to allow for integrity checking. 
 
-| File |MD5 |
-|......|......|
+In the table below you can find the MD5 hashes of ECTV reads files:
+
+| File | MD5 |
+| - | - |
 | ECTV_R1.fastq |fa3e37e336213d01d927df2a4f0aea12 |
 | ECTV_R2.fastq |8a569dc04acc87067d33d3d58b26dd6d |
 
+Execute the following commands to calculate MD5 hashes of the local files:
+```
+md5sum ECTV_R1.fastq 
+md5sum ECTV_R1.fastq 
+````
 
-~/Descargas$ mv ECTV_N_50k.zip ../Documentos/unit_3/ 
-~/Documentos/unit_3$ unzip ECTV_N_50k.zip
+Or just:
+
+```
+md5sum *.fastq
+```
+
+Finally, just inspect the hashes by eye to check for any change. Usually, if files were broken for whatever reason, the md5 hash is completely different and just looking at the last 5-6 digits is going to show us if something went wrong. 
+
+### 1.3 Counting the number of reads
+
+Both file should have the same number of reads, but sometimes, database files are not properly uploaded and therefore 
 
 1.3. Repeat the same with Virome1.zip and ECTV-Moscow_ReferenceGenome (the latter is not compressed).
 
