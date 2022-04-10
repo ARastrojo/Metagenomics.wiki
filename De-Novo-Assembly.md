@@ -2,7 +2,7 @@
 
 ## 1. Pre-processing
 ### 1.1. Download ECTV-N_50k.zip file from Moodle/Unit 3
-### 1.2. Move this file to the folder /home/metag19/Documentos/unit_3 before unzipping:
+### 1.2. Move this file to the folder /home/metag19/Documentos/unit_3 before unzipping:
 
 ~/Descargas$ mv ECTV_N_50k.zip ../Documentos/unit_3/ 
 ~/Documentos/unit_3$ unzip ECTV_N_50k.zip
