@@ -95,10 +95,12 @@ We can use _-t_ options to increase the number of threads the program will use (
 
 Open the html files to get information about the number of sequences, the length distribution, the %CGs content, the average quality, etc. 
 
-R1 quality
+**R1 quality plot**
+
 ![r1_quality](https://user-images.githubusercontent.com/13121779/162767027-92e2adeb-bec8-4571-8257-3196cd7de944.png)
 
-R2 quality
+**R2 quality plot**
+
 ![r2_quality](https://user-images.githubusercontent.com/13121779/162767078-d14e19d6-40a9-498a-828d-f3b65ebad31e.png)
 
 
@@ -128,14 +130,17 @@ We can fix this problem in bash just replacing the spaces by underscores using s
 @HWUSI-EAS1752R:23:FC62KHPAAXX:6:3:3542:1008_2:N:0:GCCAAT
 
 -->
-1.8. Trimming of poor-quality ends and short sequences (Trimmomatic) and removal of
-reads aligning to the human and phiX174 genomes (bowtie2). The later one is a
+### 1.5. Trimming of poor-quality ends and short sequences (Trimmomatic) and removal of
+reads aligning to the human and phiX174 genomes (bowtie2). 
+
+Take a look to [Trimmomatic manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf)
+The later one is a
 contaminant used as spike by Illumina kits to control quality of the sequencing process.
 
 -Trimmomatic manual:
 http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf (or google trimmomatic manual or type trimmomatic -h)
 
-~/Documentos/unit_3$  trimmomatic PE -phred33 ECTV-N_Illumina_R1_50k_.fastq ECTV-N_Illumina_R2_50k_.fastq output_forward_paired.fq output_forward_unpaired.fq output_reverse_paired.fq output_reverse_unpaired.fq SLIDINGWINDOW:4:20 MINLEN:70
+trimmomatic PE -phred33 ECTV-N_Illumina_R1_50k_.fastq ECTV-N_Illumina_R2_50k_.fastq output_forward_paired.fq output_forward_unpaired.fq output_reverse_paired.fq output_reverse_unpaired.fq SLIDINGWINDOW:4:20 MINLEN:70
 
 Please, look at the meaning of the parameters: SLIDINGWINDOW and MINLEN in the manual. 
 
