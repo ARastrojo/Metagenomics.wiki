@@ -177,24 +177,24 @@ Finally, we are ready to build Bowtie2 index:
 ```
 bowtie2-build Human-phiX174.fasta human-phix174
 ```
->However, as the time to produce the index is also a little bit long, we have built the index for you (~/Documents/unit_3/)
+>However, as the time to produce the index is also a little bit long (>30 minutes), we have built the index for you (~/Documents/unit_3/)
 
+And align high quality ECTV reads against this index:
 
-And align high quality ECTV reads against this INDEX 
-~/Documentos/unit_3$  bowtie2 -x Human-phiX174INDEX -1 output_forward_paired.fq -2 output_reverse_paired.fq --un-conc ./
+```
+bowtie2 -x human-phix174 -1 ECTV_R1_qf_paired.fq -2 ECTV_R2_qf_paired.fq --un-conc ECTV_clean.fq -S tmp.sam
+```
 
-Look at the bowtie2 usage and the meaning of the parameter --un-conc
+> _tmp.sam_ contains the aligned reads that we are not interested in, so we can remove this file. 
+> 
+> ECTV_clean.1.fq and ECTV_clean.2.fq contain not aligned reads, which are the target sequences.
 
-We can change the name of the Bowtie2 output files:
-~/Documentos/unit_3$  mv un-conc-mate.1 ECTV_Quality_R1.fastq
-~/Documentos/unit_3$  mv un-conc-mate.2 ECTV_Quality_R2.fastq
+Now we can count the clean reads:
 
-Count the remaining reads:
-~/Documentos/unit_3$ grep -c "@HWUSI-EAS1752R" *fastq
-ECTV-N_Illumina_R1_50k_.fastq:50000
-ECTV-N_Illumina_R2_50k_.fastq:50000
-ECTV_Quality_R1.fastq:41963
-ECTV_Quality_R2.fastq:41963
+```
+wc -l *Clean.* | awk '{print $1/4}'
+```
+
 
 Write down the remaining number of reads after trimming and after decontamination (by bowtie2 alignment against human and phX174 genomes) in the Excel or LibreOffice table. Write down also the parameters of length and mean quality after trimming. 
 
