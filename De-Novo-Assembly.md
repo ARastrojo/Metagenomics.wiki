@@ -145,7 +145,7 @@ fastqc ECTV_R2_qf_paired.fq -o ECTV_QF_Quality
 
 General quality has improve specially at the end of the reads where quality was lower in raw sequences. 
 
-> :warning: We can count quality filtered reads by using _wc_ but Trimmomatic output already have this information 
+> **NOTE:** We can count quality filtered reads by using _wc_ but Trimmomatic's output already have this information. However, it is important to write down this data to evaluate the general quality as the percentage of quality filtered reads.
 
 ### 1.6 Removal of reads aligning to the human and phiX174 genomes (Bowtie2)
 
@@ -197,20 +197,11 @@ Now we can count the clean reads:
 wc -l *Clean.* | awk '{print $1/4}'
 ```
 
+> **NOTE:** Write down the remaining number of reads after after decontamination.
 
-Write down the remaining number of reads after trimming and after decontamination (by bowtie2 alignment against human and phX174 genomes) in the Excel or LibreOffice table. Write down also the parameters of length and mean quality after trimming. 
+## 2. De novo assembly with Spades
 
-2.12.  Check the quality of remaining paired-end reads with fastqc tool. We should see an increase in the quality after trimming poor-quality 3´ends.
-
- 
- 
-
-
-
-
-2.- De novo assembly with Spades
-
-We are going to use SPades, one of the most popular de bruijn graph de novo assemblers. This program has been already installed in the VB the program. You can get the manual here: http://cab.spbu.ru/files/release3.12.0/manual.html, or by typing “Spades manual” in google.
+We are going to use SPades, one of the most popular _de Bruijn_ graph _de novo_ assemblers. This program has been already installed in the VB the program. You can get the manual here: http://cab.spbu.ru/files/release3.12.0/manual.html, or by typing “Spades manual” in google.
 
 By typing spades.py -h, we will print the help and we can see the multiple options:
 --sc is for single cell data, --meta is for metagenomics data sets (we can run also metaspades.py which is exactly the same), --rna is for RNA-Seq …, -k flag is the kmer length which must be provided. We can put one kmer or a list of k-mer sizes separated by commas. (all values must be odd numbers bellow 127 and listed in ascending order). 
