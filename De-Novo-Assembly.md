@@ -147,16 +147,13 @@ General quality has improve specially at the end of the reads where quality was 
 
 ### 1.6 Removal of reads aligning to the human and phiX174 genomes (Bowtie2)
 
-phiX174 was the first genome sequence ever ([Sanger, F., Air, G., Barrell, B. et al. Nucleotide sequence of bacteriophage φX174 DNA. Nature 265, 687–695 (1977)](https://doi.org/10.1038/265687a0)). Since that, the viral genome is included as an spike by Illumina kits to control quality of the sequencing process and some contaminating reads coming from phiX174 are present. 
+phiX174 was the first genome sequence ever ([Sanger, F., Air, G., Barrell, B. et al. Nucleotide sequence of bacteriophage φX174 DNA. Nature 265, 687–695 (1977)](https://doi.org/10.1038/265687a0)). Since that, the viral genome is included as an spike by Illumina kits to control quality of the sequencing process and some contaminating reads could be left. 
 
-In the other hand, human contamination is also very frequent, as humans prepare and manipulate the samples before being sequenced. In some cases, the genome of other organisms, such as mouse or monckey, should be used instead of human, depending on the experimental set. Imaging, for instance, that we are sequencing the genome of a virus grown in VERO cells (monkey kidney cells). In this case we should remove all reads mapping to the monkey genome that could be present in our raw data as a contamination. 
+In the other hand, human contamination is also very frequent, as humans prepare and manipulate the samples before being sequenced. In some cases, the genome of other organisms, such as mouse or monckey, should be used instead of human, depending on the experimental set. Imaging, for instance, that we are sequencing the genome of a virus grown in VERO cells (derived from monkey kidney fibroblast). In that case we should remove all reads mapping to the monkey genome that could be present in our raw data as a contamination. 
 
 To perform short read alignment we are going to use [Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml). There are other popular aligners such as [BWA](http://bio-bwa.sourceforge.net/), but Bowtie2 parameters are easy to understand and modify. Specially, as we are not really interested in aligned reads, those that mapped to the human or phiX174 genomes, by using Bowtie2 we have an option to extract not aligned reads. We can also extract unaligned reads from BWA alignment, but is not an straight way. 
 
-Before preforming the alignment, Bowtie2 requires the preparation of an index containing the reference sequences to align against, in our case the human and phiX174 genomes. 
-
-We can perform this decontamination process in two steps, by first removing human reads and then phiX174 reads. 
-Pre-built human genome indexes can be downloaded from Bowtie2 webpage. However, as human genome is too big to run the alignment is a short time, we are going to use a smaller human reference sequence containing al coding sequence instead of whole genome sequence. 
+Before preforming the alignment, Bowtie2 requires the preparation of an index containing the reference sequences to align against, in our case the human and phiX174 genomes. We can perform this decontamination process in two steps, by first removing human reads and then phiX174 reads. Pre-built human genome indexes can be downloaded from Bowtie2 webpage. However, as human genome is too big to run the alignment is a short time, we are going to use a smaller human reference sequence containing all coding sequence instead of the whole genome sequence. 
 
 We are going to prepare an index for bowtie2 mapping with the human genome (GRCh38) and the phix174 viral genome. The former is already in the VM (~Documentos/unit_3/GCF_000001405.39_GRCh38.p13_cds_from_genomic.fna) and the viral genome can be downloaded from Moodle (unit_3/phiX174_genome.fasta).
 
