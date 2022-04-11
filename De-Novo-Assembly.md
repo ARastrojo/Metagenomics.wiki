@@ -130,20 +130,38 @@ We can fix this problem in bash just replacing the spaces by underscores using s
 @HWUSI-EAS1752R:23:FC62KHPAAXX:6:3:3542:1008_2:N:0:GCCAAT
 
 -->
-### 1.5. Trimming of poor-quality ends and short sequences (Trimmomatic) and removal of
-reads aligning to the human and phiX174 genomes (bowtie2). 
+### 1.5. Trimming of poor-quality ends and short sequences (Trimmomatic)
 
 Take a look to [Trimmomatic manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) or use _trimmomatic -h_. 
 
 ```
-trimmomatic PE -phred33 ECTV_R1.fastq ECTV_R2.fastq ECTV_R1_qf_paired.fq ECTV_R1_qf_unpaired.fq ECTV_R2_qf_paired.fq ECTV_R2_qf_paired.fq SLIDINGWINDOW:4:20 MINLEN:70 
+trimmomatic PE -phred33 ECTV_R1.fastq ECTV_R2.fastq ECTV_R1_qf_paired.fq ECTV_R1_qf_unpaired.fq ECTV_R2_qf_paired.fq ECTV_R2_qf_paired.fq SLIDINGWINDOW:4:20 MINLEN:70
 ```
->Trimmomatic defaults parameters: LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36 (
+**Trimmomatic defaults parameters:** LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
 
-The later one is a
-contaminant used as spike by Illumina kits to control quality of the sequencing process.
+>Trimmomatic output:
+>
+>Multiple cores found: Using 2 threads
+>
+>Input Read Pairs: 50000 Both Surviving: 41996 (83.99%) Forward Only Surviving: 4107 (8.21%) Reverse Only Surviving: 1791 (3.58%) Dropped: 2106 (4.21%)
+>
+>TrimmomaticPE: Completed successfully
 
-Please, look at the meaning of the parameters: SLIDINGWINDOW and MINLEN in the manual. 
+Let's take a look to some parameters:
+- **SLIDINGWINDOW:** Performs a sliding window trimming approach. It starts scanning at the 5‟ end and clips the read once the average quality within the window falls below a threshold. 
+
+- **MINLEN**: Drop the read if it is below a specified length. 
+
+What do you think about the SLIDINGWINDOW clipping strategy?
+Why do you think we have use 70 as MINLEN? How long are ECTV raw reads?
+
+### Removal of reads aligning to the human and phiX174 genomes (Bowtie2)
+
+phiX174 was the first genome sequence ever ([Sanger, F., Air, G., Barrell, B. et al. Nucleotide sequence of bacteriophage φX174 DNA. Nature 265, 687–695 (1977)](https://doi.org/10.1038/265687a0)). Since that, the viral genome is included as an spike by Illumina kits to control quality of the sequencing process and some contaminating reads coming from phiX174 are present. 
+
+In the othee hand, human contamination is also very frequent, as humans prepare and manipulate the samples before being sequenced. 
+
+
 
 Now check the number of high-quality paired-end reads selected in this pre-processing step and compare their quality profile with that of the input:
 
