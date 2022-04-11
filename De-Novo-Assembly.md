@@ -95,7 +95,7 @@ We can use _-t_ options to increase the number of threads the program will use (
 
 Open the html files to get information about the number of sequences, the length distribution, the %CGs content, the average quality, etc. 
 
-
+![R1][images/r1_quality.png]
 
 
 <!--
