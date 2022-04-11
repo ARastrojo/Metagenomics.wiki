@@ -143,8 +143,7 @@ fastqc ECTV_R2_qf_paired.fq -o ECTV_QF_Quality
 
 ![per_base_quality](https://user-images.githubusercontent.com/13121779/162787227-5bc4471d-100e-4737-b020-396f646be7b1.png)
 
-
-
+General quality has improve specially at the end of the reads where quality was lower in raw sequences. 
 
 ### 1.6 Removal of reads aligning to the human and phiX174 genomes (Bowtie2)
 
@@ -152,18 +151,15 @@ phiX174 was the first genome sequence ever ([Sanger, F., Air, G., Barrell, B. et
 
 In the other hand, human contamination is also very frequent, as humans prepare and manipulate the samples before being sequenced. In some cases, the genome of other organisms, such as mouse or monckey, should be used instead of human, depending on the experimental set. Imaging, for instance, that we are sequencing the genome of a virus grown in VERO cells (monkey kidney cells). In this case we should remove all reads mapping to the monkey genome that could be present in our raw data as a contamination. 
 
+To perform short read alignment we are going to use [Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml). There are other popular aligners such as [BWA](http://bio-bwa.sourceforge.net/), but Bowtie2 parameters are easy to understand and modify. Specially, as we are not really interested in aligned reads, those that mapped to the human or phiX174 genomes, by using Bowtie2 we have an option to extract not aligned reads. We can also extract unaligned reads from BWA alignment, but is not an straight way. 
 
+Before preforming the alignment, Bowtie2 requires the preparation of an index containing the reference sequences to align against, in our case the human and phiX174 genomes. 
 
+We can perform this decontamination process in two steps, by first removing human reads and then phiX174 reads. 
+Pre-built human genome indexes can be downloaded from Bowtie2 webpage. However, as human genome is too big to run the alignment is a short time, we are going to use a smaller human reference sequence containing al coding sequence instead of whole genome sequence. 
 
+http://ftp.ensembl.org/pub/current_fasta/homo_sapiens/cds/Homo_sapiens.GRCh38.cds.all.fa.gz
 
-
- 
- 
-
--Bowtie2 manual:
-http://bowtie-bio.sourceforge.net/bowtie2/manual.shtml (or google bowtie2 manual, or type bowtie2 -h)
-
- 
 We are going to prepare an index for bowtie2 mapping with the human genome (GRCh38) and the phix174 viral genome. The former is already in the VM (~Documentos/unit_3/GCF_000001405.39_GRCh38.p13_cds_from_genomic.fna) and the viral genome can be downloaded from Moodle (unit_3/phix174Genome.fasta).
 
 GCF_000001405.39_GRCh38.p13_cds_from_genomic.fna is a multifasta file with the sequence of than 120000 human coding sequences. These sequences contain line breaks every 60 nucleotides. To remove lines breaks and get one line per fasta sequence we can use the next command line found by googling “one line multifasta file” 
