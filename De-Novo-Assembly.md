@@ -103,33 +103,6 @@ Open the html files to get information about the number of sequences, the length
 
 ![r2_quality](https://user-images.githubusercontent.com/13121779/162767078-d14e19d6-40a9-498a-828d-f3b65ebad31e.png)
 
-
-<!--
-1.6. Open the .html file to get information about the number of sequences, the length the %CGs and the average quality, and write down at your own computer these data (Excel or LibreOffice )
- 
- 
- 
-
-1.7. Replace spaces in the header by underscores (Some of the programs we are going to use, cut the headers after the first space so we can´t distinguish between R1 and R2)
-
-~/Documentos/unit_3$ head -n 1 ECTV-N*fastq
-==> ECTV-N_Illumina_R1_50k.fastq <==
-@HWUSI-EAS1752R:23:FC62KHPAAXX:6:3:3542:1008 1:N:0:GCCAAT
-==> ECTV-N_Illumina_R2_50k.fastq <==
-@HWUSI-EAS1752R:23:FC62KHPAAXX:6:3:3542:1008 2:N:0:GCCAAT
-
-We can fix this problem in bash just replacing the spaces by underscores using sed command:
- 
-~/Documentos/unit_3$ cat ECTV-N_Illumina_R1_50k.fastq | sed 's/ /_/g' > ECTV-N_Illumina_R1_50k_.fastq
-~/Documentos/unit_3$ cat ECTV-N_Illumina_R2_50k.fastq | sed 's/ /_/g' > ECTV-N_Illumina_R2_50k_.fastq
-
-~/Documentos/Unit_3$ head -n 1 ECTV-N*_.fastq
-==> ECTV-N_Illumina_R1_50k_.fastq <==
-@HWUSI-EAS1752R:23:FC62KHPAAXX:6:3:3542:1008_1:N:0:GCCAAT
-==> ECTV-N_Illumina_R2_50k_.fastq <==
-@HWUSI-EAS1752R:23:FC62KHPAAXX:6:3:3542:1008_2:N:0:GCCAAT
-
--->
 ### 1.5. Trimming of poor-quality ends and short sequences (Trimmomatic)
 
 Take a look to [Trimmomatic manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) or use _trimmomatic -h_. 
@@ -155,27 +128,34 @@ Let's take a look to some parameters:
 What do you think about the SLIDINGWINDOW clipping strategy?
 Why do you think we have use 70 as MINLEN? How long are ECTV raw reads?
 
+Now check the number of high-quality paired-end reads selected in this pre-processing step and compare their quality profile with that of the input:
+
+```
+mkdir ECTV_QF_Quality
+fastqc ECTV_R1_qf_paired.fq -o ECTV_QF_Quality
+fastqc ECTV_R2_qf_paired.fq -o ECTV_QF_Quality
+```
+**ECTV_R1_qf_paired quality plot**
+
+![per_base_quality](https://user-images.githubusercontent.com/13121779/162787145-78f469bd-04fc-43c0-8ca6-2e4bc341462c.png)
+
+**ECTV_R1_qf_paired quality plot**
+
+![per_base_quality](https://user-images.githubusercontent.com/13121779/162787227-5bc4471d-100e-4737-b020-396f646be7b1.png)
+
+
+
+
 ### 1.6 Removal of reads aligning to the human and phiX174 genomes (Bowtie2)
 
 phiX174 was the first genome sequence ever ([Sanger, F., Air, G., Barrell, B. et al. Nucleotide sequence of bacteriophage φX174 DNA. Nature 265, 687–695 (1977)](https://doi.org/10.1038/265687a0)). Since that, the viral genome is included as an spike by Illumina kits to control quality of the sequencing process and some contaminating reads coming from phiX174 are present. 
 
-In the other hand, human contamination is also very frequent, as humans prepare and manipulate the samples before being sequenced. In some cases, other organisms, such as mouse or monckey should be used instead of human....
+In the other hand, human contamination is also very frequent, as humans prepare and manipulate the samples before being sequenced. In some cases, the genome of other organisms, such as mouse or monckey, should be used instead of human, depending on the experimental set. Imaging, for instance, that we are sequencing the genome of a virus grown in VERO cells (monkey kidney cells). In this case we should remove all reads mapping to the monkey genome that could be present in our raw data as a contamination. 
 
 
 
 
-Now check the number of high-quality paired-end reads selected in this pre-processing step and compare their quality profile with that of the input:
 
-~/Documentos/unit_3$   grep -c "@HWUSI-EAS1752R" output*fq
-output_forward_paired.fq:41996
-output_forward_unpaired.fq:4107
-output_reverse_paired.fq:41996
-output_reverse_unpaired.fq:1791
-
-
-
-~/Documentos/unit_3$   fastqc output_forward_paired.fq
-~/Documentos/unit_3$   fastqc output_reverse_paired.fq
 
  
  
@@ -331,3 +311,29 @@ Note 3: try to optimize de novo assembly using metaspades.py and comparing at le
 the bioinformatic pipeline you have followed (trimming, decontamination, improve in quality, number of reads remove in each step…). Compare different de novo assemblies on the basis of the obtained metrics.
 
 3.-Prepare a unique pdf document with the summary and conclusions, two relevant pictures of the results obtained (quality, quast comparison or others…) and a table with any relevant data. Submit this document as a task to Moodle/Unit3 before 7th May.
+
+
+<!--
+1.6. Open the .html file to get information about the number of sequences, the length the %CGs and the average quality, and write down at your own computer these data (Excel or LibreOffice )
+ 
+
+1.7. Replace spaces in the header by underscores (Some of the programs we are going to use, cut the headers after the first space so we can´t distinguish between R1 and R2)
+
+~/Documentos/unit_3$ head -n 1 ECTV-N*fastq
+==> ECTV-N_Illumina_R1_50k.fastq <==
+@HWUSI-EAS1752R:23:FC62KHPAAXX:6:3:3542:1008 1:N:0:GCCAAT
+==> ECTV-N_Illumina_R2_50k.fastq <==
+@HWUSI-EAS1752R:23:FC62KHPAAXX:6:3:3542:1008 2:N:0:GCCAAT
+
+We can fix this problem in bash just replacing the spaces by underscores using sed command:
+ 
+~/Documentos/unit_3$ cat ECTV-N_Illumina_R1_50k.fastq | sed 's/ /_/g' > ECTV-N_Illumina_R1_50k_.fastq
+~/Documentos/unit_3$ cat ECTV-N_Illumina_R2_50k.fastq | sed 's/ /_/g' > ECTV-N_Illumina_R2_50k_.fastq
+
+~/Documentos/Unit_3$ head -n 1 ECTV-N*_.fastq
+==> ECTV-N_Illumina_R1_50k_.fastq <==
+@HWUSI-EAS1752R:23:FC62KHPAAXX:6:3:3542:1008_1:N:0:GCCAAT
+==> ECTV-N_Illumina_R2_50k_.fastq <==
+@HWUSI-EAS1752R:23:FC62KHPAAXX:6:3:3542:1008_2:N:0:GCCAAT
+
+-->
