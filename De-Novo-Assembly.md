@@ -145,6 +145,8 @@ fastqc ECTV_R2_qf_paired.fq -o ECTV_QF_Quality
 
 General quality has improve specially at the end of the reads where quality was lower in raw sequences. 
 
+> :warning: We can count quality filtered reads by using _wc_ but Trimmomatic output already have this information 
+
 ### 1.6 Removal of reads aligning to the human and phiX174 genomes (Bowtie2)
 
 phiX174 was the first genome sequence ever ([Sanger, F., Air, G., Barrell, B. et al. Nucleotide sequence of bacteriophage φX174 DNA. Nature 265, 687–695 (1977)](https://doi.org/10.1038/265687a0)). Since that, the viral genome is included as an spike by Illumina kits to control quality of the sequencing process and some contaminating reads could be left. 
