@@ -135,7 +135,7 @@ We can fix this problem in bash just replacing the spaces by underscores using s
 Take a look to [Trimmomatic manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) or use _trimmomatic -h_. 
 
 ```
-trimmomatic PE -phred33 ECTV_R1.fastq ECTV_R2.fastq ECTV_R1_qf_paired.fq ECTV_R1_qf_unpaired.fq ECTV_R2_qf_paired.fq ECTV_R2_qf_paired.fq SLIDINGWINDOW:4:20 MINLEN:70
+trimmomatic PE -phred33 ECTV_R1.fastq ECTV_R2.fastq ECTV_R1_qf_paired.fq ECTV_R1_qf_unpaired.fq ECTV_R2_qf_paired.fq ECTV_R2_qf_unpaired.fq SLIDINGWINDOW:4:20 MINLEN:70
 ```
 **Trimmomatic defaults parameters:** LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
 
