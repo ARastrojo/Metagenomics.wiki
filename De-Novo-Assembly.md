@@ -133,14 +133,15 @@ We can fix this problem in bash just replacing the spaces by underscores using s
 ### 1.5. Trimming of poor-quality ends and short sequences (Trimmomatic) and removal of
 reads aligning to the human and phiX174 genomes (bowtie2). 
 
-Take a look to [Trimmomatic manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf)
+Take a look to [Trimmomatic manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) or use _trimmomatic -h_. 
+
+```
+trimmomatic PE -phred33 ECTV_R1.fastq ECTV_R2.fastq ECTV_R1_qf_paired.fq ECTV_R1_qf_unpaired.fq ECTV_R2_qf_paired.fq ECTV_R2_qf_paired.fq SLIDINGWINDOW:4:20 MINLEN:70 
+```
+>Trimmomatic defaults parameters: LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36 (
+
 The later one is a
 contaminant used as spike by Illumina kits to control quality of the sequencing process.
-
--Trimmomatic manual:
-http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf (or google trimmomatic manual or type trimmomatic -h)
-
-trimmomatic PE -phred33 ECTV-N_Illumina_R1_50k_.fastq ECTV-N_Illumina_R2_50k_.fastq output_forward_paired.fq output_forward_unpaired.fq output_reverse_paired.fq output_reverse_unpaired.fq SLIDINGWINDOW:4:20 MINLEN:70
 
 Please, look at the meaning of the parameters: SLIDINGWINDOW and MINLEN in the manual. 
 
