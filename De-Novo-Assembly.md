@@ -155,11 +155,12 @@ Let's take a look to some parameters:
 What do you think about the SLIDINGWINDOW clipping strategy?
 Why do you think we have use 70 as MINLEN? How long are ECTV raw reads?
 
-### Removal of reads aligning to the human and phiX174 genomes (Bowtie2)
+### 1.6 Removal of reads aligning to the human and phiX174 genomes (Bowtie2)
 
 phiX174 was the first genome sequence ever ([Sanger, F., Air, G., Barrell, B. et al. Nucleotide sequence of bacteriophage φX174 DNA. Nature 265, 687–695 (1977)](https://doi.org/10.1038/265687a0)). Since that, the viral genome is included as an spike by Illumina kits to control quality of the sequencing process and some contaminating reads coming from phiX174 are present. 
 
-In the othee hand, human contamination is also very frequent, as humans prepare and manipulate the samples before being sequenced. 
+In the other hand, human contamination is also very frequent, as humans prepare and manipulate the samples before being sequenced. In some cases, other organisms, such as mouse or monckey should be used instead of human....
+
 
 
 
