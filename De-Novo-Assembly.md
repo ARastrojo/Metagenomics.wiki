@@ -42,28 +42,63 @@ Finally, just inspect the hashes by eye to check for any change. Usually, if fil
 
 ### 1.3 Counting the number of reads
 
-Both file should have the same number of reads, but sometimes, database files are not properly uploaded and therefore 
+Both file should have the same number of reads (Illumina paried-end reads). Is a good practice to check the number of reads in both files. Despite having checked the MD5 hashes, sometimes, database uploaded files are wrong (submitter may have uploaded truncated files rather than the original files). Additionally, knowing the number of reads would be useful for basis quality metrics (assembled/mapped reads or quality pass reads). 
 
-1.3. Repeat the same with Virome1.zip and ECTV-Moscow_ReferenceGenome (the latter is not compressed).
+Most sequencing reads are in [FASTQ format](https://en.wikipedia.org/wiki/FASTQ_format). Each sequence in FASTQ format in represented in four consecutive lines:
 
-1.4. Count the number of reads in ECTV-N_Illumina_R1_50k.fastq:
-~/Documentos/unit_3$ head ECTV-N*fastq
-==> ECTV-N_Illumina_R1_50k.fastq <==
+```
 @HWUSI-EAS1752R:23:FC62KHPAAXX:6:3:3542:1008 1:N:0:GCCAAT
-NGGATCTCCGATTTCTTTACGATATGGATCTATACCGGACGAATTAATAAACAAACATCCAAAAAAATATGGAATT
-+HWUSI-EAS1752R:23:FC62KHPAAXX:6:3:3542:1008 1:N:0:GCCAAT
-#*(.(,+,,+@@@@@@222@@@@@@@@:@@@@@@@:::<<71757<<:<:22@222:@@@8518500000:::8:5
-@HWUSI-EAS1752R:23:FC62KHPAAXX:6:3:3893:1011 1:N:0:GCCAAT
+GATTTGGGGTTCAAAGCAGTATCGATCAAATAGTAAATCCATTTGTTCAACTCACAGTTT
++
+!''*((((***+))%%%++)(%%%%).1***-+*''))**55CCF>>>>>>CCCCCCC65
+```
 
-~/Documentos/unit_3$ grep -c "@HWUSI-EAS1752R" ECTV-N*fastq
-ECTV-N_Illumina_R1_50k.fastq:50000
-ECTV-N_Illumina_R2_50k.fastq:50000 
+- First line, is the sequence name begining with "@". The name of the sequence usually contains information of the intrument, the number of run, the lane, etc.
+- Second line is the sequence itselft.
+- Third line is for comments (usually empty)
+- Last line is the quality of the sequence code using [Phred scale](https://en.wikipedia.org/wiki/Phred_quality_score) (curently most sequencing platforms used Phred+33 scale)
 
-1.5. Check sequence quality with “fastqc”. This tool is already installed in your VB
-~/Documentos/unit_3$ mkdir ECTV-N_Quality
-~/Documentos/unit_3$ fastqc ECTV-N_Illumina_R1_50k.fastq -o ECTV-N_Quality/
-~/Documentos/unit_3$ fastqc ECTV-N_Illumina_R2_50k.fastq -o ECTV-N_Quality/
+So, the easy way of counting the number of reads in a file is using _wc_ linux command (_word count_):
 
+```
+wc -l ECTV_R1.fastq
+wc -l ECTV_R2.fastq
+```
+
+_-l_ option is applied to count the number of lines. However, we have to divide by 4 to get the number of reads. To avoid this, we can apply some piping:
+
+```
+wc -l ECTV_R1.fastq | awk '{print $1/4}'
+wc -l ECTV_R2.fastq | awk '{print $1/4}'
+```
+
+Or using a _for_ loop:
+
+```
+for file in *.fastq;
+do
+reads=`wc -l ${file} | awk '{print $1/4}'`
+echo $file $reads
+done
+```
+
+### 1.4. Check sequence quality with “fastqc”. 
+
+This tool is already installed in your virtual machines (or you can use _conda_ to install it in your computer).
+
+```
+mkdir ECTV_Quality
+fastqc ECTV_R1.fastq -o ECTV_Quality/
+fastqc ECTV_R2.fastq -o ECTV_Quality/
+```
+We can use _-t_ options to increase the number of threads the program will use (not needed in this small dataset).
+
+Open the html files to get information about the number of sequences, the length distribution, the %CGs content, the average quality, etc. 
+
+
+
+
+<!--
 1.6. Open the .html file to get information about the number of sequences, the length the %CGs and the average quality, and write down at your own computer these data (Excel or LibreOffice )
  
  
@@ -88,6 +123,7 @@ We can fix this problem in bash just replacing the spaces by underscores using s
 ==> ECTV-N_Illumina_R2_50k_.fastq <==
 @HWUSI-EAS1752R:23:FC62KHPAAXX:6:3:3542:1008_2:N:0:GCCAAT
 
+-->
 1.8. Trimming of poor-quality ends and short sequences (Trimmomatic) and removal of
 reads aligning to the human and phiX174 genomes (bowtie2). The later one is a
 contaminant used as spike by Illumina kits to control quality of the sequencing process.
