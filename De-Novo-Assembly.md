@@ -158,11 +158,9 @@ Before preforming the alignment, Bowtie2 requires the preparation of an index co
 We can perform this decontamination process in two steps, by first removing human reads and then phiX174 reads. 
 Pre-built human genome indexes can be downloaded from Bowtie2 webpage. However, as human genome is too big to run the alignment is a short time, we are going to use a smaller human reference sequence containing al coding sequence instead of whole genome sequence. 
 
-http://ftp.ensembl.org/pub/current_fasta/homo_sapiens/cds/Homo_sapiens.GRCh38.cds.all.fa.gz
+We are going to prepare an index for bowtie2 mapping with the human genome (GRCh38) and the phix174 viral genome. The former is already in the VM (~Documentos/unit_3/GCF_000001405.39_GRCh38.p13_cds_from_genomic.fna) and the viral genome can be downloaded from Moodle (unit_3/phiX174_genome.fasta).
 
-We are going to prepare an index for bowtie2 mapping with the human genome (GRCh38) and the phix174 viral genome. The former is already in the VM (~Documentos/unit_3/GCF_000001405.39_GRCh38.p13_cds_from_genomic.fna) and the viral genome can be downloaded from Moodle (unit_3/phix174Genome.fasta).
-
-GCF_000001405.39_GRCh38.p13_cds_from_genomic.fna is a multifasta file with the sequence of than 120000 human coding sequences. These sequences contain line breaks every 60 nucleotides. To remove lines breaks and get one line per fasta sequence we can use the next command line found by googling “one line multifasta file” 
+GCF_000001405.39_GRCh38.p13_cds_from_genomic.fna is a multifasta file with the sequence of more than 120000 human coding sequences. These sequences contain line breaks every 60 nucleotides. To remove lines breaks and get one line per fasta sequence we can use the next command line found by googling “one line multifasta file” 
 
 awk '/^>/ {printf("\n%s\n",$0);next; } { printf("%s",$0);}  END {printf("\n");}' < GCF_000001405.39_GRCh38.p13_cds_from_genomic.fna > HumanGenome_ONELINE.fasta
 
