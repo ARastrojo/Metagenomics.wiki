@@ -155,22 +155,28 @@ To perform short read alignment we are going to use [Bowtie2](http://bowtie-bio.
 
 Before preforming the alignment, Bowtie2 requires the preparation of an index containing the reference sequences to align against, in our case the human and phiX174 genomes. We can perform this decontamination process in two steps, by first removing human reads and then phiX174 reads. Pre-built human genome indexes can be downloaded from Bowtie2 webpage. However, as human genome is too big to run the alignment is a short time, we are going to use a smaller human reference sequence containing all coding sequence instead of the whole genome sequence. 
 
-We are going to prepare an index for bowtie2 mapping with the human genome (GRCh38) and the phix174 viral genome. The former is already in the VM (~Documentos/unit_3/GCF_000001405.39_GRCh38.p13_cds_from_genomic.fna) and the viral genome can be downloaded from Moodle (unit_3/phiX174_genome.fasta).
+**Download data files**
 
-GCF_000001405.39_GRCh38.p13_cds_from_genomic.fna is a multifasta file with the sequence of more than 120000 human coding sequences. These sequences contain line breaks every 60 nucleotides. To remove lines breaks and get one line per fasta sequence we can use the next command line found by googling “one line multifasta file” 
+The file containing all human coding sequences is already in the VM (~Documents/unit_3/GCF_000001405.39_GRCh38.p13_cds_from_genomic.fna), while phiX174 viral genome can be downloaded from Moodle (unit_3/phiX174_genome.fasta).
 
+GCF_000001405.39_GRCh38.p13_cds_from_genomic.fna is a multifasta file with the sequence of more than 120000 human coding sequences. These sequences contain line breaks every 60 nucleotides, while phiX174 sequence is break every 70 nucleotides. Mixing both different format will cause problems during Bowtie2 index contructions. The easiest way to avoid this problem is to remove line breaks in the sequences:
+
+```
 awk '/^>/ {printf("\n%s\n",$0);next; } { printf("%s",$0);}  END {printf("\n");}' < GCF_000001405.39_GRCh38.p13_cds_from_genomic.fna > HumanGenome_ONELINE.fasta
+awk '/^>/ {printf("\n%s\n",$0);next; } { printf("%s",$0);}  END {printf("\n");}' < phiX174_genome.fasta > phiX174_genome_ONELINE.fasta
+```
 
-Making an INDEX of this file takes a lot of time. So, we are going to make a reduced version of the human genome with only the first 2000 human coding sequences.
- 
-~/Documentos/unit_3$ head -n 4000 HumanGenome_ONELINE.fasta > HumanGenome2k.fasta
+Now, we are going to join both files:
 
-Join both fasta-files by using the “cat” command
+```
+cat HumanGenome_ONELINE.fasta phiX174_genome_ONELINE.fasta > Human-phiX174.fasta
+```
+Finally, we are ready to build Bowtie2 index:
+```
+bowtie2-build Human-phiX174.fasta human-phix174
+```
+>However, as the time to produce the index is also a little bit long, we have built the index for you (~/Documents/unit_3/)
 
-~/Documentos/unit_3$ cat phix174Genome.fasta HumanGenome2k.fasta > Human-phiX174.fasta
-
-Build an INDEX in Bowtie2 with this contaminant genomes
-~/Documentos/unit_3$  bowtie2-build Human-phiX174.fasta Human-phiX174INDEX
 
 And align high quality ECTV reads against this INDEX 
 ~/Documentos/unit_3$  bowtie2 -x Human-phiX174INDEX -1 output_forward_paired.fq -2 output_reverse_paired.fq --un-conc ./
