@@ -287,21 +287,20 @@ python contigstats.py ECTV_*/*.fasta
 
 | sample | contigs | min | max | mean | n50 | bases | non_standard_bases |
 | - | - | - | - | - | - | - | - |
-| ECTV_careful/before_rr.fasta | 20 | 67 | 36293 | 9883 | 22285 | 197665 | 0 |
 | ECTV_careful/contigs.fasta | 8 | 90 | 61911 | 24644 | 61252 | 197148 | 0 |
 | ECTV_careful/scaffolds.fasta | 7 | 90 | 92471 | 28165 | 61252 | 197158 | 10 |
-| ECTV_default/before_rr.fasta | 20 | 67 | 36293 | 9883 | 22285 | 197665 | 0 |
 | ECTV_default/contigs.fasta | 8 | 90 | 61911 | 24644 | 61252 | 197148 | 0 |
 | ECTV_default/scaffolds.fasta | 7 | 90 | 92471 | 28165 | 61252 | 197158 | 10 |
-| ECTV_isolate/before_rr.fasta | 22 | 67 | 36293 | 9019 | 24361 | 198423 | 0 |
 | ECTV_isolate/contigs.fasta | 11 | 90 | 61911 | 18006 | 30550 | 198061 | 0 |
 | ECTV_isolate/scaffolds.fasta | 9 | 90 | 92471 | 22009 | 36053 | 198081 | 20 |
-| ECTV_sc/before_rr.fasta | 21 | 67 | 60362 | 9477 | 30451 | 199007 | 0 |
 | ECTV_sc/contigs.fasta | 12 | 79 | 92446 | 16567 | 61624 | 198808 | 0 |
 | ECTV_sc/scaffolds.fasta | 9 | 79 | 92877 | 22102 | 75358 | 198919 | 111 |
 
-3. Quast comparison of assembly strategies. 
+> NOTE: I have remove _before_rr.fasta_ data from the table for simplicity.
 
+## 3. Quast comparison of assembly strategies. 
+
+A better, an 
 http://cab.cc.spbu.ru/quast/
 
 For comparison of genome assembly outputs, we are going to use QUAST: http://quast.sourceforge.net/docs/manual.html (or google QUAST manual). This tool provides different metrics of comparison among assemblies in pdf or html files.
