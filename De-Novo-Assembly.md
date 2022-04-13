@@ -279,7 +279,7 @@ grep '>' ./ECTV_isolate/scaffolds.fasta
 | >NODE_8_length_102_cov_4.340426 | >NODE_6_length_102_cov_4.595745 |
 | >NODE_9_length_90_cov_11.514286 | >NODE_7_length_90_cov_11.685714 |
 
-OPTIONAL: I have writen an Python script ([contigstats.py](https://github.com/ARastrojo/Metagenomics/blob/main/contigstats.py)) that can be use to obtain a quick view of the assembly stats. It calculates the number of sequences in a fasta file, the minimun/mean/maximun sequence length and [N50 parameter](https://en.wikipedia.org/wiki/N50,_L50,_and_related_statistics)(_Wikipedia: "Given a set of contigs, the N50 is defined as the sequence length of the shortest contig at 50% of the total genome length."_).
+OPTIONAL: I have writen an small Python script ([contigstats.py](https://github.com/ARastrojo/Metagenomics/blob/main/contigstats.py)) that can be use to obtain a quick view of the assembly stats. It calculates the number of sequences in a fasta file, the minimun/mean/maximun sequence length and [N50 parameter](https://en.wikipedia.org/wiki/N50,_L50,_and_related_statistics)(_Wikipedia: "Given a set of contigs, the N50 is defined as the sequence length of the shortest contig at 50% of the total genome length."_).
 
 ```bash
 python contigstats.py ECTV_*/*.fasta
@@ -300,10 +300,10 @@ python contigstats.py ECTV_*/*.fasta
 
 ## 3. Quast comparison of assembly strategies. 
 
-A better, an 
-http://cab.cc.spbu.ru/quast/
+A better and more complete way of making assemblies comparison is by using dedicated tools such [QUAST] (http://quast.sourceforge.net/quast.html). This tool provides different metrics of comparison among assemblies in pdf or html files and it can also be used [online] (http://cab.cc.spbu.ru/quast/). 
 
-For comparison of genome assembly outputs, we are going to use QUAST: http://quast.sourceforge.net/docs/manual.html (or google QUAST manual). This tool provides different metrics of comparison among assemblies in pdf or html files.
+> **Advice**: It is always better to use existing programs and/or tools, supported by publications, than writing your our  
+
 
 3.1. First copy all contigs and scaffolds altogether into the same folder but with different names to avoid overwriting
 ~/Documentos/unit_3 $ cp Spades-ECTV25/contigs.fasta ./contigs25.fasta
