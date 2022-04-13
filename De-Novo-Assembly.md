@@ -237,21 +237,14 @@ grep -c '>' ./ECTV_careful/*.fasta
 
 _before_rr.fasta_ is just a intermediate file from SPAdes, so we do not care about it. 
 
-Looking just at the number of contigs/scaffolds it seems that _--careful_ option is better, but the number of contigs/scaffolds is not everything. Let's look at the lengths and coverage of the contigs:
-
-~/Documentos/unit_3/Spades-ECTV25 $ grep -c ">" *fasta
-before_rr.fasta:41
-contigs.fasta:22
-scaffolds.fasta:19
-
-…and look for the length and coverage in the headers:
+Looking just at the number of contigs/scaffolds it seems that _--careful_ option is better, but the number of contigs/scaffolds is not everything. Let's look at the lengths and coverage of the contigs (fasta headers):
 
 ```bash
 grep '>' -m 5 ./ECTV_careful/*.fasta
 grep '>' -m 5 ./ECTV_isolate/*.fasta
 ```
 
-| Careful | Isolate |
+| Isolate | Careful |
 | - | - |
 | >NODE_1_length_61911_cov_7.828683 | >NODE_1_length_61911_cov_7.996460 |
 | >NODE_2_length_36053_cov_7.188705 | |
@@ -265,6 +258,29 @@ grep '>' -m 5 ./ECTV_isolate/*.fasta
 | >NODE_9_length_227_cov_0.610465 | >NODE_6_length_227_cov_0.610465 |
 | >NODE_10_length_102_cov_4.340426 | >NODE_7_length_102_cov_4.595745 |
 | >NODE_11_length_90_cov_11.514286 | >NODE_8_length_90_cov_11.685714 |
+
+We can do the same for the scaffolds:
+
+```bash
+grep '>' ./ECTV_careful/scaffolds.fasta
+grep '>' ./ECTV_isolate/scaffolds.fasta
+```
+
+| Isolate | Careful |
+| - | - |
+| >NODE_1_length_92471_cov_8.673347 | >NODE_1_length_92471_cov_8.849528 |
+| >NODE_2_length_36053_cov_7.188705 | |
+| | >NODE_2_length_61252_cov_7.070559 |
+| >NODE_3_length_29611_cov_8.192245 | >NODE_3_length_29611_cov_8.358201 |
+| >NODE_4_length_25623_cov_6.437265 | 
+| >NODE_5_length_13643_cov_7.075213 | >NODE_4_length_13405_cov_7.334082 |
+| >NODE_6_length_261_cov_1.072816 | |
+| >NODE_7_length_227_cov_0.610465 | >NODE_5_length_227_cov_0.610465 |
+| >NODE_8_length_102_cov_4.340426 | >NODE_6_length_102_cov_4.595745 |
+| >NODE_9_length_90_cov_11.514286 | >NODE_7_length_90_cov_11.685714 |
+
+
+
 
 2.3. We can check the region where two contigs are joined into a scaffold with a grep to “NN”
 
