@@ -231,6 +231,13 @@ grep -c '>' ./ECTV_isolate/*.fasta
 ```bash
 grep -c '>' ./ECTV_careful/*.fasta
 ```
+>./ECTV_careful/before_rr.fasta:20  
+>./ECTV_careful/contigs.fasta:8  
+>./ECTV_careful/scaffolds.fasta:7  
+
+_before_rr.fasta_ is just a intermediate file from SPAdes, so we do not care about it. 
+
+Looking just at the number of contigs/scaffolds it seems that _--careful_ option is better, but the number of contigs/scaffolds is not everything. Let's look at the lengths and coverage of the contigs:
 
 ~/Documentos/unit_3/Spades-ECTV25 $ grep -c ">" *fasta
 before_rr.fasta:41
@@ -239,25 +246,24 @@ scaffolds.fasta:19
 
 …and look for the length and coverage in the headers:
 
-~/Documentos/unit_3/Spades-ECTV25 $ grep ">" -m 8 contigs.fasta 
->NODE_1_length_61627_cov_16.136024
->NODE_2_length_37406_cov_14.491584
->NODE_3_length_35119_cov_16.619741
->NODE_4_length_23130_cov_14.144966
->NODE_5_length_14681_cov_16.895125
->NODE_6_length_12066_cov_15.782063
->NODE_7_length_9054_cov_26.310456
->NODE_8_length_1060_cov_59.155122
+```bash
+grep '>' -m 5 ./ECTV_careful/*.fasta
+grep '>' -m 5 ./ECTV_isolate/*.fasta
+```
 
-~/Documentos/unit_3/Spades-ECTV25 $ grep ">" -m 8 scaffolds.fasta 
->NODE_1_length_61627_cov_16.136024
->NODE_2_length_60827_cov_14.296881
->NODE_3_length_47271_cov_16.363811
->NODE_4_length_14681_cov_16.895125
->NODE_5_length_9054_cov_26.310456
->NODE_6_length_1060_cov_59.155122
->NODE_7_length_945_cov_8.277551
->NODE_8_length_294_cov_3.567568
+| Careful | Isolate |
+| - | - |
+| >NODE_1_length_61911_cov_7.828683 | >NODE_1_length_61911_cov_7.996460 |
+| >NODE_2_length_36053_cov_7.188705 | >NODE_2_length_61252_cov_7.070559 |
+| >NODE_3_length_30550_cov_10.405148 | >NODE_3_length_30550_cov_10.598754 |
+| >NODE_4_length_29611_cov_8.192245 | >NODE_4_length_29611_cov_8.358201 |
+| >NODE_5_length_25623_cov_6.437265 | >NODE_5_length_13405_cov_7.334082 |
+| >NODE_6_length_13405_cov_7.176180 | >NODE_6_length_227_cov_0.610465 |
+| >NODE_7_length_261_cov_1.072816 | >NODE_7_length_102_cov_4.595745 |
+| >NODE_8_length_228_cov_1.942197 | >NODE_8_length_90_cov_11.685714 |
+| >NODE_9_length_227_cov_0.610465 | |
+| >NODE_10_length_102_cov_4.340426 | |
+| >NODE_11_length_90_cov_11.514286 | |
 
 2.3. We can check the region where two contigs are joined into a scaffold with a grep to “NN”
 
