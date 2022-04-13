@@ -355,6 +355,7 @@ Take a look to the report.pdf/report.html (also report.txt):
 
 ![Cummulative length](https://user-images.githubusercontent.com/13121779/163284268-3b69abd3-dfe4-4ffc-9350-beb36f96f415.png)
 
+**Assembly stats**
 ![Genome stats Screenshot](https://user-images.githubusercontent.com/13121779/163284470-d08f2ff8-4055-4dfe-9bad-09c036259e5e.png)
 
 
