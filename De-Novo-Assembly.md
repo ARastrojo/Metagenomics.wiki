@@ -194,7 +194,7 @@ bowtie2 -x human-phix174 -1 ECTV_R1_qf_paired.fq -2 ECTV_R2_qf_paired.fq --un-co
 Now we can count the clean reads:
 
 ```
-wc -l *Clean.* | awk '{print $1/4}'
+wc -l *clean.* | awk '{print $1/4}'
 ```
 
 > **NOTE:** Write down the remaining number of reads after decontamination.
@@ -203,7 +203,10 @@ wc -l *Clean.* | awk '{print $1/4}'
 
 We are going to use [SPAdes](https://github.com/ablab/spades), one of the most popular _de Bruijn_ graph _de novo_ assemblers. Take a look to the [paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3342519/) describing the program.
 
-SPAdes program has been already installed in the Virtual Machine. This assembler has specific assembly protocols for different 
+SPAdes program has been already installed in the Virtual Machine. This assembler has specific assembly protocols for different experimental set (--sc, single cell data; --meta, metagenomics data; --isolate, a single genome sequencing or --rna, for RNA-seq) and sequencing platforms (Illumina, IonTorrent, Nanopore or PacBio).
+
+Another imp
+
 You can get the manual here: http://cab.spbu.ru/files/release3.12.0/manual.html, or by typing “Spades manual” in google.
 
 
@@ -223,9 +226,7 @@ Thank you for using SPAdes!
 
 If we do not provide a list of kmers, the program will select automatically three of them based on average reads length.
 
-The program does not only make de novo assembly but also run an error correction tool for Illumina sequences (BayesHammer)
-
- 
+The program does not only make de novo assembly but also run an error correction tool for Illumina sequences.
 
 If we run spades with the flag --careful, Spades will also run MismatchCorrector, a post processing tool which uses BWA tool. This flag is only recommended for assembly of small genomes.
 
