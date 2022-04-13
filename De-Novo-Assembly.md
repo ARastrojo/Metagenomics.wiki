@@ -219,12 +219,26 @@ spades.py --careful -t 2 -1 ECTV_clean.1.fq -2 ECTV_clean.2.fq -o ECTV_careful
 
 ### 2.2. Check the number of contigs and scaffolds:
 
+We can take a look to the number of contigs/scaffold we have obtained from both assemblies:
 
+```
+grep -c '>' ./ECTV_isolate/*.fasta
+```
+>./ECTV_isolate/before_rr.fasta:22
+>
+>./ECTV_isolate/contigs.fasta:11
+>
+>./ECTV_isolate/scaffolds.fasta:9
+
+```
+grep -c '>' ./ECTV_careful/*.fasta
+```
 
 ~/Documentos/unit_3/Spades-ECTV25 $ grep -c ">" *fasta
 before_rr.fasta:41
 contigs.fasta:22
 scaffolds.fasta:19
+
 …and look for the length and coverage in the headers:
 
 ~/Documentos/unit_3/Spades-ECTV25 $ grep ">" -m 8 contigs.fasta 
