@@ -203,35 +203,23 @@ wc -l *clean.* | awk '{print $1/4}'
 
 We are going to use [SPAdes](https://github.com/ablab/spades), one of the most popular _de Bruijn_ graph _de novo_ assemblers. Take a look to the [paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3342519/) describing the program.
 
-SPAdes program has been already installed in the Virtual Machine. This assembler has specific assembly protocols for different experimental set (--sc, single cell data; --meta, metagenomics data; --isolate, a single genome sequencing or --rna, for RNA-seq) and sequencing platforms (Illumina, IonTorrent, Nanopore or PacBio).
+SPAdes program has been already installed in the Virtual Machine. This assembler has specific assembly protocols for different experimental set (_--sc_, single cell data; _--meta_, metagenomics data; --isolate, a single genome sequencing or _--rna_, for RNA-seq) and sequencing platforms (Illumina, IonTorrent, Nanopore or PacBio). The program does not only make de novo assembly but also run an error correction tool for Illumina sequences. If we run the program with the flag --careful, SPAdes will also run MismatchCorrector, a post processing tool which uses BWA aligner. However, this flag is only recommended for assembly of small genomes and is not compatible with some other options such as single cell (_--sc_) or metagenomics (_--meta_).
 
-Another imp
+Another important option is _-k_ flag with which we can define the kmer length to use in the assembly. If we do not provide a list of _kmers_, the program will select automatically three of them based on average reads length and perfoms a combined assembly. Nowadays, with this modern assembler it is better to allow the program to choose the best _kmers_, but at the beginning of the genomic era researches had to choose them by making multiple assemblies. As a general rule, _kmers_ have to be smaller than average read length and must be odd and less than 128 (althougth other assemblers can use longer _kmer_ sizes). 
 
-You can get the manual here: http://cab.spbu.ru/files/release3.12.0/manual.html, or by typing “Spades manual” in google.
+### 2.1. Runing SPAdes 
 
+As our dataset come from a single viral genome, the most adequate protocol should be _--isolate_, however in my experience, default assembly protocol with _--careful_ flag give us better results (based mainly on contig length). To check this, we are going to test both procotols:
 
-
-By typing spades.py -h, we will print the help and we can see the multiple options:
---sc is for single cell data, --meta is for metagenomics data sets (we can run also metaspades.py which is exactly the same), --rna is for RNA-Seq …, -k flag is the kmer length which must be provided. 
-
-We can put one kmer or a list of k-mer sizes separated by commas. (all values must be odd numbers bellow 127 and listed in ascending order). 
-
-2.1. Run Spades (usage: spades.py [options] -1 <input forward filename> -2 <input reverse filename>  -o <output_dir>) with the high-quality and free of known contaminants reads.
 ```
-spades.py -1 ECTV_Quality_R1.fastq -2 ECTV_Quality_R2.fastq --sc -k 25 -o Spades-ECTV25 
+spades.py --isolate -t 2 -1 ECTV_clean.1.fq -2 ECTV_clean.2.fq -o ECTV_isolate
+spades.py --careful -t 2 -1 ECTV_clean.1.fq -2 ECTV_clean.2.fq -o ECTV_careful
+
 ```
-======= SPAdes pipeline finished.
-SPAdes log can be found here: /home/microbioinf/Documentos/Tema_4a/kneaddataECTV_out/ECTV-Assembly/spades.log
-Thank you for using SPAdes!
 
-If we do not provide a list of kmers, the program will select automatically three of them based on average reads length.
-
-The program does not only make de novo assembly but also run an error correction tool for Illumina sequences.
-
-If we run spades with the flag --careful, Spades will also run MismatchCorrector, a post processing tool which uses BWA tool. This flag is only recommended for assembly of small genomes.
+### 2.2. Check the number of contigs and scaffolds:
 
 
-2.2. Check the number of contigs and scaffolds:
 
 ~/Documentos/unit_3/Spades-ECTV25 $ grep -c ">" *fasta
 before_rr.fasta:41
