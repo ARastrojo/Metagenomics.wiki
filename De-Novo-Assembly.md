@@ -221,14 +221,14 @@ spades.py --careful -t 2 -1 ECTV_clean.1.fq -2 ECTV_clean.2.fq -o ECTV_careful
 
 We can take a look to the number of contigs/scaffold we have obtained from both assemblies:
 
-```
+```bash
 grep -c '>' ./ECTV_isolate/*.fasta
 ```
 >./ECTV_isolate/before_rr.fasta:22
 >./ECTV_isolate/contigs.fasta:11
 >./ECTV_isolate/scaffolds.fasta:9
 
-```
+```bash
 grep -c '>' ./ECTV_careful/*.fasta
 ```
 
