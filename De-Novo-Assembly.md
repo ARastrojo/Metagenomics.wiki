@@ -225,9 +225,7 @@ We can take a look to the number of contigs/scaffold we have obtained from both 
 grep -c '>' ./ECTV_isolate/*.fasta
 ```
 >./ECTV_isolate/before_rr.fasta:22
->
 >./ECTV_isolate/contigs.fasta:11
->
 >./ECTV_isolate/scaffolds.fasta:9
 
 ```
