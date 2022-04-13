@@ -302,7 +302,7 @@ python contigstats.py ECTV_*/*.fasta
 
 A better and more complete way of making assemblies comparison is by using dedicated tools such [QUAST] (http://quast.sourceforge.net/quast.html). This tool provides different metrics of comparison among assemblies in pdf or html files and it can also be used [online] (http://cab.cc.spbu.ru/quast/). 
 
-> **Advice**: It is always better to use existing programs and/or tools, supported by publications, than writing your own (there is no need to reinvent the wheel). However, if your project goal is to develop a new algorithm/program, of course it is worth, but if your are working in the sequencing of a new species genome, why losing the time building a new assembler? This could be applied to every program/script... Moreover, reviewers are very picky with the use of _in house_ scripts/programs. 
+> **Advice** (This can be complete ignored): It is always better to use existing programs and/or tools, supported by publications, than writing your own (there is no need to reinvent the wheel). However, if your project goal is to develop a new algorithm/program, of course it is worth, but if your are working in the sequencing of a new species genome, why losing the time building a new assembler? This could be applied to every program/script... Moreover, reviewers are very picky with the use of _in house_ scripts/programs. 
 
 > **IMPORTANT**: in my VM, that theoretically is identical to yours, QUAST is not installed. Therefore, we have to install it, and in the way I will show you an easy way to manage custom software (outsize of conda).
 
@@ -323,35 +323,38 @@ ln -s /home/bgm/software/quast-5.0.2/quast.py quast
 export PATH=/home/bgm/bin/:$PATH
 # This way, all executable that you link in the bin folder will be in the system path
 ```
-
-First, we must have all contigs/scaffolds from the different assemblies in the same folder, but instead of copying the data, to reduce redundancy and save a little bit of disk space, we are going to make use of symbolic links. 
+Now that we have QUAST, we must have all contigs/scaffolds from the different assemblies in the same folder, but instead of copying the data, to reduce redundancy and save a little bit of disk space, we are going to make use of symbolic links. 
 
 > NOTE: saving a disk space is irrelevant in this case, but when you are working in a real metagenomic or other sequencing projects could be an important issue.
 
 ```bash
+cd /home/bgm/Documents/unit_3/
 mkdir quast
-ln -rs ./ECTV_careful/contigs.fasta ./quast/contigs_carefull.fasta 
-ln -rs ./ECTV_careful/scaffolds.fasta ./quast/scaffolds_carefull.fasta 
-ln -rs ./ECTV_isolate/contigs.fasta ./quast/contigs_carefull.fasta 
-ln -rs ./ECTV_isolate/scaffolds.fasta ./quast/scaffolds_carefull.fasta 
+ln -rs ./ECTV_careful/contigs.fasta ./quast/contigs_careful.fasta 
+ln -rs ./ECTV_careful/scaffolds.fasta ./quast/scaffolds_careful.fasta 
+ln -rs ./ECTV_isolate/contigs.fasta ./quast/contigs_isolate.fasta 
+ln -rs ./ECTV_isolate/scaffolds.fasta ./quast/scaffolds_isolate.fasta 
+```
+Additionally, in this single genome sequencing example we have a reference genome to compare our assemblies with (This is not possible for metagenomes). You can download the reference genome from Moodle (Unit 3/ECTV_reference_genome.fasta).
+
+```bash
+quast contigs* scaffolds* -R ECTV_reference_genome.fasta
 ```
 
-Additionally, in this single genome sequencing example we have a reference genome to compare our assemblies with.  
+> **IMPORTANT**: In my VM, there was an error when running QUAST (_"AttributeError: module 'cgi' has no attribute 'escape'"_). So I did what a good bioinformaticians must do... Copy and paste the error in google, :). To solver the problem we should modify one of the QUAST script by replacing the use of _cgi_ library for the _html_ one. To do that follow the next commands:
+
+```bash
+# Open a new terminal window/tab
+cd /home/bgm/software/quast-5.0.2/quast_libs/site_packages/jsontemplate
+# Always make a copy of the file you are going to modify
+cp jsontemplate.py jsontemplate_original.py
+sed s/cgi/html/g jsontemplate_original.py > jsontemplate.py
+```
 
 
 
-3.2. Run quast
-QUAST draws plots in two formats: HTML and PDF. We can provide a related genome as reference. This is not possible for metagenomes.
-
-~/Documentos/unit_3 $  quast contigs* scaffolds* -R ECTV-MoscowGenome.fasta
-
-3.3. Look at the metrics in the files from the output folder and discuss which
-kmer values gives the best results.
-
-~/Documentos/unit_3/quast_results/latest$ less report.txt
 
  
-Explore other output files.
 
 3.4. Add some of the metrics (number of contigs, max contig size, average contig size,
 N50, total genome length…) to the Excel or LibreOffice document.
