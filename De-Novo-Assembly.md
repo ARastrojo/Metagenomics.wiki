@@ -314,12 +314,12 @@ wget https://downloads.sourceforge.net/project/quast/quast-5.0.2.tar.gz
 tar -xzf quast-5.0.2.tar.gz
 rm quast-5.0.2.tar.gz
 cd quast-5.0.2
-sh install.sh # python setup.py install # for mac
-cd ..
+python setup.py install # for mac
+cd /home/bgm/
 mkdir bin
 cd bin # This folder will store symbolic links to program executables
-ln -r /home/bgm/software/quast-5.0.2/quast.py quast
-# edit /home/bgm/.bashrc with vim or nano and add the following line
+ln -s /home/bgm/software/quast-5.0.2/quast.py quast
+# edit /home/bgm/.bashrc with _vim_ or _nano_ and add the following line
 export PATH=/home/bgm/bin/:$PATH
 # This way, all executable that you link in the bin folder will be in the system path
 ```
