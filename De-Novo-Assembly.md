@@ -279,23 +279,31 @@ grep '>' ./ECTV_isolate/scaffolds.fasta
 | >NODE_8_length_102_cov_4.340426 | >NODE_6_length_102_cov_4.595745 |
 | >NODE_9_length_90_cov_11.514286 | >NODE_7_length_90_cov_11.685714 |
 
+OPTIONAL: I have writen an Python script ([contigstats.py](https://github.com/ARastrojo/Metagenomics/blob/main/contigstats.py)) that can be use to obtain a quick view of the assembly stats. It calculates the number of sequences in a fasta file, the minimun/mean/maximun sequence length and [N50 parameter](https://en.wikipedia.org/wiki/N50,_L50,_and_related_statistics)(_Wikipedia: "Given a set of contigs, the N50 is defined as the sequence length of the shortest contig at 50% of the total genome length."_).
 
+```bash
+python contigstats.py ECTV_*/*.fasta
+```
 
-
-2.3. We can check the region where two contigs are joined into a scaffold with a grep to “NN”
-
-~/Documentos/unit_3/Spades-ECTV25 $ grep "NN" *fasta
-scaffolds.fasta:ACCTCAAAAAATTTGTTAATAATGGTATCTTNNNNNNNNNNTATGAATACAAAAGAATTG
-scaffolds.fasta:TTTACTATCTGNNNNNNNNNNAAGGTTGTAACATTTTATTACCGTGTGGGATATTAATTT
-scaffolds.fasta:AGATAANNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN
-
-2.4. Repeat at least twice the assembly with other kmers of your choice but indicating a different output to avoid overwriting.
-
-2.5. Now repeat the assembly without the -k flag.
-
-~/Documentos/unit_3 $ spades.py -1 ECTV_Quality_R1.fastq -2 ECTV_Quality_R2.fastq --sc -o Spades-ECTV
+| sample | contigs | min | max | mean | n50 | bases | non_standard_bases |
+| - | - | - | - | - | - | - | - |
+| ECTV_careful/before_rr.fasta | 20 | 67 | 36293 | 9883 | 22285 | 197665 | 0 |
+| ECTV_careful/contigs.fasta | 8 | 90 | 61911 | 24644 | 61252 | 197148 | 0 |
+| ECTV_careful/scaffolds.fasta | 7 | 90 | 92471 | 28165 | 61252 | 197158 | 10 |
+| ECTV_default/before_rr.fasta | 20 | 67 | 36293 | 9883 | 22285 | 197665 | 0 |
+| ECTV_default/contigs.fasta | 8 | 90 | 61911 | 24644 | 61252 | 197148 | 0 |
+| ECTV_default/scaffolds.fasta | 7 | 90 | 92471 | 28165 | 61252 | 197158 | 10 |
+| ECTV_isolate/before_rr.fasta | 22 | 67 | 36293 | 9019 | 24361 | 198423 | 0 |
+| ECTV_isolate/contigs.fasta | 11 | 90 | 61911 | 18006 | 30550 | 198061 | 0 |
+| ECTV_isolate/scaffolds.fasta | 9 | 90 | 92471 | 22009 | 36053 | 198081 | 20 |
+| ECTV_sc/before_rr.fasta | 21 | 67 | 60362 | 9477 | 30451 | 199007 | 0 |
+| ECTV_sc/contigs.fasta | 12 | 79 | 92446 | 16567 | 61624 | 198808 | 0 |
+| ECTV_sc/scaffolds.fasta | 9 | 79 | 92877 | 22102 | 75358 | 198919 | 111 |
 
 3. Quast comparison of assembly strategies. 
+
+http://cab.cc.spbu.ru/quast/
+
 For comparison of genome assembly outputs, we are going to use QUAST: http://quast.sourceforge.net/docs/manual.html (or google QUAST manual). This tool provides different metrics of comparison among assemblies in pdf or html files.
 
 3.1. First copy all contigs and scaffolds altogether into the same folder but with different names to avoid overwriting
