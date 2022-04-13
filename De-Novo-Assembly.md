@@ -168,7 +168,7 @@ awk '{if(/^>/) printf("\n%s\n",$0); else printf("%s",$0)} END {printf("\n")}' < 
 awk '{if(/^>/) printf("\n%s\n",$0); else printf("%s",$0)} END {printf("\n")}' < phiX174_genome.fasta > phiX174_genome_ONELINE.fasta
 ```
 
->Or you can write a small python script to do it ([refasta.py](https://github.com/ARastrojo/Metagenomics))
+>Or you can write a small python script to do it ([refasta.py](https://github.com/ARastrojo/Metagenomics/blob/main/refasta.py))
 
 Now, we are going to join both files:
 
@@ -197,19 +197,26 @@ Now we can count the clean reads:
 wc -l *Clean.* | awk '{print $1/4}'
 ```
 
-> **NOTE:** Write down the remaining number of reads after after decontamination.
+> **NOTE:** Write down the remaining number of reads after decontamination.
 
 ## 2. De novo assembly with Spades
 
-We are going to use SPades, one of the most popular _de Bruijn_ graph _de novo_ assemblers. This program has been already installed in the VB the program. You can get the manual here: http://cab.spbu.ru/files/release3.12.0/manual.html, or by typing “Spades manual” in google.
+We are going to use [SPAdes](https://github.com/ablab/spades), one of the most popular _de Bruijn_ graph _de novo_ assemblers. Take a look to the [paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3342519/) describing the program.
+
+SPAdes program has been already installed in the Virtual Machine. This assembler has specific assembly protocols for different 
+You can get the manual here: http://cab.spbu.ru/files/release3.12.0/manual.html, or by typing “Spades manual” in google.
+
+
 
 By typing spades.py -h, we will print the help and we can see the multiple options:
---sc is for single cell data, --meta is for metagenomics data sets (we can run also metaspades.py which is exactly the same), --rna is for RNA-Seq …, -k flag is the kmer length which must be provided. We can put one kmer or a list of k-mer sizes separated by commas. (all values must be odd numbers bellow 127 and listed in ascending order). 
+--sc is for single cell data, --meta is for metagenomics data sets (we can run also metaspades.py which is exactly the same), --rna is for RNA-Seq …, -k flag is the kmer length which must be provided. 
+
+We can put one kmer or a list of k-mer sizes separated by commas. (all values must be odd numbers bellow 127 and listed in ascending order). 
 
 2.1. Run Spades (usage: spades.py [options] -1 <input forward filename> -2 <input reverse filename>  -o <output_dir>) with the high-quality and free of known contaminants reads.
-
-~/Documentos/unit_3$ spades.py -1 ECTV_Quality_R1.fastq -2 ECTV_Quality_R2.fastq --sc -k 25 -o Spades-ECTV25 
-
+```
+spades.py -1 ECTV_Quality_R1.fastq -2 ECTV_Quality_R2.fastq --sc -k 25 -o Spades-ECTV25 
+```
 ======= SPAdes pipeline finished.
 SPAdes log can be found here: /home/microbioinf/Documentos/Tema_4a/kneaddataECTV_out/ECTV-Assembly/spades.log
 Thank you for using SPAdes!
