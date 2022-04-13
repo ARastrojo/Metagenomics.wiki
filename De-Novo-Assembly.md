@@ -302,14 +302,41 @@ python contigstats.py ECTV_*/*.fasta
 
 A better and more complete way of making assemblies comparison is by using dedicated tools such [QUAST] (http://quast.sourceforge.net/quast.html). This tool provides different metrics of comparison among assemblies in pdf or html files and it can also be used [online] (http://cab.cc.spbu.ru/quast/). 
 
-> **Advice**: It is always better to use existing programs and/or tools, supported by publications, than writing your our  
+> **Advice**: It is always better to use existing programs and/or tools, supported by publications, than writing your own (there is no need to reinvent the wheel). However, if your project goal is to develop a new algorithm/program, of course it is worth, but if your are working in the sequencing of a new species genome, why losing the time building a new assembler? This could be applied to every program/script... Moreover, reviewers are very picky with the use of _in house_ scripts/programs. 
+
+> IMPORTANT: in my VM, that theoretically is identical to yours, QUAST is not installed. Therefore, we have to install it, and in the way I will show you an easy way to manage custom software (outsize of conda).
+> cd /home/bgm/  
+> mkdir software
+> cd software
+> wget https://downloads.sourceforge.net/project/quast/quast-5.0.2.tar.gz  
+> tar -xzf quast-5.0.2.tar.gz  
+> rm quast-5.0.2.tar.gz  
+> cd quast-5.0.2  
+> sh install.sh # python setup.py install # for mac
+> cd ..
+> mkdir bin
+> cd bin
+> ln -r /home/bgm/software/quast-5.0.2/quast.py quast  
+> # edit .bashrc with vim or nano and add the following line  
+> export PATH=/home/bgm/bin/:$PATH
+> # This way, all executable that you link in the bin folder will be in the system path
 
 
-3.1. First copy all contigs and scaffolds altogether into the same folder but with different names to avoid overwriting
-~/Documentos/unit_3 $ cp Spades-ECTV25/contigs.fasta ./contigs25.fasta
-~/Documentos/unit_3 $ cp Spades-ECTV25/ scaffolds.fasta ./ scaffolds25.fasta
-~/Documentos/unit_3 $ cp Spades-ECTVxx/contigs.fasta ./contigsxx.fasta
-~/Documentos/unit_3 $ cp Spades-ECTVxx/ scaffolds.fasta ./ scaffoldsxx.fasta
+First, we must have all contigs/scaffolds from the different assemblies in the same folder, but instead of copying the data, to reduce redundancy and save a little bit of disk space, we are going to make use of symbolic links. 
+
+> NOTE: saving a disk space is irrelevant in this case, but when you are working in a real metagenomic or other sequencing projects could be an important issue.
+
+```bash
+mkdir quast
+ln -rs ./ECTV_careful/contigs.fasta ./quast/contigs_carefull.fasta 
+ln -rs ./ECTV_careful/scaffolds.fasta ./quast/scaffolds_carefull.fasta 
+ln -rs ./ECTV_isolate/contigs.fasta ./quast/contigs_carefull.fasta 
+ln -rs ./ECTV_isolate/scaffolds.fasta ./quast/scaffolds_carefull.fasta 
+```
+
+Additionally, in this single genome sequencing example we have a reference genome to compare our assemblies with.  
+
+
 
 3.2. Run quast
 QUAST draws plots in two formats: HTML and PDF. We can provide a related genome as reference. This is not possible for metagenomes.
