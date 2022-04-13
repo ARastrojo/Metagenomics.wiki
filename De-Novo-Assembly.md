@@ -356,46 +356,13 @@ Take a look to the report.pdf/report.html (also report.txt):
 ![Cummulative length](https://user-images.githubusercontent.com/13121779/163284268-3b69abd3-dfe4-4ffc-9350-beb36f96f415.png)
 
 **Assembly stats**
-![Genome stats Screenshot](https://user-images.githubusercontent.com/13121779/163284470-d08f2ff8-4055-4dfe-9bad-09c036259e5e.png)
 
+![Genome stats Screenshot](https://user-images.githubusercontent.com/13121779/163284470-d08f2ff8-4055-4dfe-9bad-09c036259e5e.png)
 
 ## 4 HOMEWORK
 
-1.-Repeat the tutorial step by step with a viral metagenome from a human saliva sample (Virome1_100k in Unit 3 of Moodle). Create a LibreOffice document with any relevant information of each step.
+Repeat all the steps with a viral metagenome from a human saliva sample (Virome.zip in Unit 3 of Moodle). Compare different _de novo assemblies_ options (try _--meta--) or different _kmer_ values. You must perform at least 3 different assemblies. Write a brief summary describing the bioinformatic pipeline you have followed (trimming, decontamination, improve in quality, number of reads remove in each step, etc.). Compare different _de novo assemblies_ with QUAST and choose the best base on the obtained metrics. 
 
-Note 1: check the format of the headers in the fastq files and remove spaces if necessary.
+> NOTE: in the trimming step, modify the MINLEN argument considering the original read length. Consider that reads with a minimum of 50% of the average original size are ok for subsequent analyses.
 
-Note 2: in the trimming step, modify the MINLEN argument considering the original read length. Consider that reads with a minimum of 50% of the average original size are ok for subsequent analyses.
-
-Note 3: try to optimize de novo assembly using metaspades.py and comparing at least 3 kmer strategies with QUAST. Importantly, you do not have a reference genome for a metagenome.
-
-2.-Write a brief summary in two pages English or in Spanish describing
-the bioinformatic pipeline you have followed (trimming, decontamination, improve in quality, number of reads remove in each step…). Compare different de novo assemblies on the basis of the obtained metrics.
-
-3.-Prepare a unique pdf document with the summary and conclusions, two relevant pictures of the results obtained (quality, quast comparison or others…) and a table with any relevant data. Submit this document as a task to Moodle/Unit3 before 7th May.
-
-
-<!--
-1.6. Open the .html file to get information about the number of sequences, the length the %CGs and the average quality, and write down at your own computer these data (Excel or LibreOffice )
- 
-
-1.7. Replace spaces in the header by underscores (Some of the programs we are going to use, cut the headers after the first space so we can´t distinguish between R1 and R2)
-
-~/Documentos/unit_3$ head -n 1 ECTV-N*fastq
-==> ECTV-N_Illumina_R1_50k.fastq <==
-@HWUSI-EAS1752R:23:FC62KHPAAXX:6:3:3542:1008 1:N:0:GCCAAT
-==> ECTV-N_Illumina_R2_50k.fastq <==
-@HWUSI-EAS1752R:23:FC62KHPAAXX:6:3:3542:1008 2:N:0:GCCAAT
-
-We can fix this problem in bash just replacing the spaces by underscores using sed command:
- 
-~/Documentos/unit_3$ cat ECTV-N_Illumina_R1_50k.fastq | sed 's/ /_/g' > ECTV-N_Illumina_R1_50k_.fastq
-~/Documentos/unit_3$ cat ECTV-N_Illumina_R2_50k.fastq | sed 's/ /_/g' > ECTV-N_Illumina_R2_50k_.fastq
-
-~/Documentos/Unit_3$ head -n 1 ECTV-N*_.fastq
-==> ECTV-N_Illumina_R1_50k_.fastq <==
-@HWUSI-EAS1752R:23:FC62KHPAAXX:6:3:3542:1008_1:N:0:GCCAAT
-==> ECTV-N_Illumina_R2_50k_.fastq <==
-@HWUSI-EAS1752R:23:FC62KHPAAXX:6:3:3542:1008_2:N:0:GCCAAT
-
--->
+Submit this document as a task to Moodle/Unit3 before 10th May.
