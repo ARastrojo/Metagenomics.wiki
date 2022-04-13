@@ -254,16 +254,17 @@ grep '>' -m 5 ./ECTV_isolate/*.fasta
 | Careful | Isolate |
 | - | - |
 | >NODE_1_length_61911_cov_7.828683 | >NODE_1_length_61911_cov_7.996460 |
-| >NODE_2_length_36053_cov_7.188705 | >NODE_2_length_61252_cov_7.070559 |
+| >NODE_2_length_36053_cov_7.188705 | |
+| | >NODE_2_length_61252_cov_7.070559 |
 | >NODE_3_length_30550_cov_10.405148 | >NODE_3_length_30550_cov_10.598754 |
 | >NODE_4_length_29611_cov_8.192245 | >NODE_4_length_29611_cov_8.358201 |
-| >NODE_5_length_25623_cov_6.437265 | >NODE_5_length_13405_cov_7.334082 |
-| >NODE_6_length_13405_cov_7.176180 | >NODE_6_length_227_cov_0.610465 |
-| >NODE_7_length_261_cov_1.072816 | >NODE_7_length_102_cov_4.595745 |
-| >NODE_8_length_228_cov_1.942197 | >NODE_8_length_90_cov_11.685714 |
-| >NODE_9_length_227_cov_0.610465 | |
-| >NODE_10_length_102_cov_4.340426 | |
-| >NODE_11_length_90_cov_11.514286 | |
+| >NODE_5_length_25623_cov_6.437265 | |
+| >NODE_6_length_13405_cov_7.176180 | >NODE_5_length_13405_cov_7.334082  |
+| >NODE_7_length_261_cov_1.072816 | |
+| >NODE_8_length_228_cov_1.942197 | |
+| >NODE_9_length_227_cov_0.610465 | >NODE_6_length_227_cov_0.610465 |
+| >NODE_10_length_102_cov_4.340426 | >NODE_7_length_102_cov_4.595745 |
+| >NODE_11_length_90_cov_11.514286 | >NODE_8_length_90_cov_11.685714 |
 
 2.3. We can check the region where two contigs are joined into a scaffold with a grep to “NN”
 
