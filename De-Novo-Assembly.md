@@ -8,7 +8,7 @@ To learn the basis of _de novo_ assembly we are going to use a small dataset to 
 
 Download ECTV_reads.zip file from Moodle/Unit_3 or use this [link](https://dauam-my.sharepoint.com/:u:/g/personal/alberto_rastrojo_uam_es/EQVJCMSsshpPgNvSkDa1RSsBLcHijyDq3wpJSHZr-uCWLQ?e=LkuTYX):
 
-```
+```bash
 mkdir -p /home/${USER}/Documents/unit_3
 mv /home/${USER}/Downloads/ECTV_reads.zip /home/${USER}/Documents/unit_3
 cd /home/${USER}/Documents/unit_3
@@ -27,14 +27,14 @@ In the table below you can find the MD5 hashes of ECTV reads files:
 | ECTV_R2.fastq |8a569dc04acc87067d33d3d58b26dd6d |
 
 Execute the following commands to calculate MD5 hashes of the local files:
-```
+```bash
 md5sum ECTV_R1.fastq 
 md5sum ECTV_R1.fastq 
 ````
 
 Or just:
 
-```
+```bash
 md5sum *.fastq
 ```
 
@@ -60,21 +60,21 @@ GATTTGGGGTTCAAAGCAGTATCGATCAAATAGTAAATCCATTTGTTCAACTCACAGTTT
 
 So, the easy way of counting the number of reads in a file is using _wc_ linux command (_word count_):
 
-```
+```bash
 wc -l ECTV_R1.fastq
 wc -l ECTV_R2.fastq
 ```
 
 _-l_ option is applied to count the number of lines. However, we have to divide by 4 to get the number of reads. To avoid this, we can apply some piping:
 
-```
+```bash
 wc -l ECTV_R1.fastq | awk '{print $1/4}'
 wc -l ECTV_R2.fastq | awk '{print $1/4}'
 ```
 
 Or using a _for_ loop:
 
-```
+```bash
 for file in *.fastq;
 do
 reads=`wc -l ${file} | awk '{print $1/4}'`
@@ -86,7 +86,7 @@ done
 
 This tool is already installed in your virtual machines (or you can use _conda_ to install it in your computer).
 
-```
+```bash
 mkdir ECTV_Quality
 fastqc ECTV_R1.fastq -o ECTV_Quality/
 fastqc ECTV_R2.fastq -o ECTV_Quality/
@@ -107,7 +107,7 @@ Open the html files to get information about the number of sequences, the length
 
 Take a look to [Trimmomatic manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) or use _trimmomatic -h_. 
 
-```
+```bash
 trimmomatic PE -phred33 ECTV_R1.fastq ECTV_R2.fastq ECTV_R1_qf_paired.fq ECTV_R1_qf_unpaired.fq ECTV_R2_qf_paired.fq ECTV_R2_qf_unpaired.fq SLIDINGWINDOW:4:20 MINLEN:70
 ```
 **Trimmomatic defaults parameters:** LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
@@ -130,7 +130,7 @@ Why do you think we have use 70 as MINLEN? How long are ECTV raw reads?
 
 Now check the number of high-quality paired-end reads selected in this pre-processing step and compare their quality profile with that of the input:
 
-```
+```bash
 mkdir ECTV_QF_Quality
 fastqc ECTV_R1_qf_paired.fq -o ECTV_QF_Quality
 fastqc ECTV_R2_qf_paired.fq -o ECTV_QF_Quality
@@ -163,7 +163,7 @@ The file containing all human coding sequences is already in the VM (~Documents/
 
 GCF_000001405.39_GRCh38.p13_cds_from_genomic.fna is a multifasta file with the sequence of more than 120000 human coding sequences. These sequences contain line breaks every 60 nucleotides, while phiX174 sequence is broken every 70 nucleotides. Mixing both different format will cause problems during Bowtie2 index contructions. The easiest way to avoid this problem is to remove line breaks in the sequences:
 
-```
+```bash
 awk '{if(/^>/) printf("\n%s\n",$0); else printf("%s",$0)} END {printf("\n")}' < GCF_000001405.39_GRCh38.p13_cds_from_genomic.fna > HumanGenome_ONELINE.fasta
 awk '{if(/^>/) printf("\n%s\n",$0); else printf("%s",$0)} END {printf("\n")}' < phiX174.fasta > phiX174_genome_ONELINE.fasta
 ```
@@ -172,18 +172,18 @@ awk '{if(/^>/) printf("\n%s\n",$0); else printf("%s",$0)} END {printf("\n")}' < 
 
 Now, we are going to join both files:
 
-```
+```bash
 cat HumanGenome_ONELINE.fasta phiX174_genome_ONELINE.fasta > Human-phiX174.fasta
 ```
 Finally, we are ready to build Bowtie2 index:
-```
+```bash
 bowtie2-build Human-phiX174.fasta human-phix174
 ```
 >However, as the time to produce the index is also a little bit long (>30 minutes), we have built the index for you (~/Documents/unit_3/)
 
 And align high quality ECTV reads against this index:
 
-```
+```bash
 bowtie2 -x human-phix174 -1 ECTV_R1_qf_paired.fq -2 ECTV_R2_qf_paired.fq --un-conc ECTV_clean.fq -S tmp.sam
 ```
 
@@ -193,7 +193,7 @@ bowtie2 -x human-phix174 -1 ECTV_R1_qf_paired.fq -2 ECTV_R2_qf_paired.fq --un-co
 
 Now we can count the clean reads:
 
-```
+```bash
 wc -l *clean.* | awk '{print $1/4}'
 ```
 
@@ -211,7 +211,7 @@ Another important option is _-k_ flag with which we can define the kmer length t
 
 As our dataset come from a single viral genome, the most adequate protocol should be _--isolate_, however in my experience, default assembly protocol with _--careful_ flag give us better results (based mainly on contig length). To check this, we are going to test both procotols:
 
-```
+```bash
 spades.py --isolate -t 2 -1 ECTV_clean.1.fq -2 ECTV_clean.2.fq -o ECTV_isolate
 spades.py --careful -t 2 -1 ECTV_clean.1.fq -2 ECTV_clean.2.fq -o ECTV_careful
 
@@ -224,9 +224,9 @@ We can take a look to the number of contigs/scaffold we have obtained from both 
 ```bash
 grep -c '>' ./ECTV_isolate/*.fasta
 ```
->./ECTV_isolate/before_rr.fasta:22
->./ECTV_isolate/contigs.fasta:11
->./ECTV_isolate/scaffolds.fasta:9
+>./ECTV_isolate/before_rr.fasta:22  
+>./ECTV_isolate/contigs.fasta:11  
+>./ECTV_isolate/scaffolds.fasta:9  
 
 ```bash
 grep -c '>' ./ECTV_careful/*.fasta
