@@ -149,7 +149,7 @@ General quality has improve specially at the end of the reads where quality was 
 
 ### 1.6 Removal of reads aligning to the human and phiX174 genomes (Bowtie2)
 
-phiX174 was the first genome sequence ever ([Sanger, F., Air, G., Barrell, B. et al. Nucleotide sequence of bacteriophage φX174 DNA. Nature 265, 687–695 (1977)](https://doi.org/10.1038/265687a0)). Since that, the viral genome is included as an spike by Illumina kits to control quality of the sequencing process and some contaminating reads could be left. 
+phiX174 was the first genome to be sequence ([Sanger, F., Air, G., Barrell, B. et al. Nucleotide sequence of bacteriophage φX174 DNA. Nature 265, 687–695 (1977)](https://doi.org/10.1038/265687a0)). Since that, the viral genome is included as an spike by Illumina kits to control quality of the sequencing process and some contaminating reads could be left. 
 
 In the other hand, human contamination is also very frequent, as humans prepare and manipulate the samples before being sequenced. In some cases, the genome of other organisms, such as mouse or monckey, should be used instead of human, depending on the experimental set. Imaging, for instance, that we are sequencing the genome of a virus grown in VERO cells (derived from monkey kidney fibroblast). In that case we should remove all reads mapping to the monkey genome that could be present in our raw data as a contamination. 
 
