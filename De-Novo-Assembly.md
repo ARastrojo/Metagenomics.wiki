@@ -305,21 +305,24 @@ A better and more complete way of making assemblies comparison is by using dedic
 > **Advice**: It is always better to use existing programs and/or tools, supported by publications, than writing your own (there is no need to reinvent the wheel). However, if your project goal is to develop a new algorithm/program, of course it is worth, but if your are working in the sequencing of a new species genome, why losing the time building a new assembler? This could be applied to every program/script... Moreover, reviewers are very picky with the use of _in house_ scripts/programs. 
 
 > IMPORTANT: in my VM, that theoretically is identical to yours, QUAST is not installed. Therefore, we have to install it, and in the way I will show you an easy way to manage custom software (outsize of conda).
-> cd /home/bgm/  
-> mkdir software
-> cd software
-> wget https://downloads.sourceforge.net/project/quast/quast-5.0.2.tar.gz  
-> tar -xzf quast-5.0.2.tar.gz  
-> rm quast-5.0.2.tar.gz  
-> cd quast-5.0.2  
-> sh install.sh # python setup.py install # for mac
-> cd ..
-> mkdir bin
-> cd bin
-> ln -r /home/bgm/software/quast-5.0.2/quast.py quast  
-> # edit .bashrc with vim or nano and add the following line  
-> export PATH=/home/bgm/bin/:$PATH
-> # This way, all executable that you link in the bin folder will be in the system path
+
+```bash
+cd /home/bgm/
+mkdir software
+cd software
+wget https://downloads.sourceforge.net/project/quast/quast-5.0.2.tar.gz
+tar -xzf quast-5.0.2.tar.gz
+rm quast-5.0.2.tar.gz
+cd quast-5.0.2
+sh install.sh # python setup.py install # for mac
+cd ..
+mkdir bin
+cd bin
+ln -r /home/bgm/software/quast-5.0.2/quast.py quast
+# edit .bashrc with vim or nano and add the following line
+export PATH=/home/bgm/bin/:$PATH
+# This way, all executable that you link in the bin folder will be in the system path
+```
 
 
 First, we must have all contigs/scaffolds from the different assemblies in the same folder, but instead of copying the data, to reduce redundancy and save a little bit of disk space, we are going to make use of symbolic links. 
