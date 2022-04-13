@@ -351,15 +351,14 @@ cp jsontemplate.py jsontemplate_original.py
 sed s/cgi/html/g jsontemplate_original.py > jsontemplate.py
 ```
 
+Take a look to the report.pdf/report.html (also report.txt):
+
+![Cummulative length](https://user-images.githubusercontent.com/13121779/163284268-3b69abd3-dfe4-4ffc-9350-beb36f96f415.png)
+
+![Genome stats Screenshot](https://user-images.githubusercontent.com/13121779/163284470-d08f2ff8-4055-4dfe-9bad-09c036259e5e.png)
 
 
-
- 
-
-3.4. Add some of the metrics (number of contigs, max contig size, average contig size,
-N50, total genome length…) to the Excel or LibreOffice document.
- 
-HOMEWORK
+## 4 HOMEWORK
 
 1.-Repeat the tutorial step by step with a viral metagenome from a human saliva sample (Virome1_100k in Unit 3 of Moodle). Create a LibreOffice document with any relevant information of each step.
 
