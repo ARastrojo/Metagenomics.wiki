@@ -1,3 +1,3 @@
 ### Under construction
 
-[[/images/underconstruction.svg|Under Construction]]
+[[https://github.com/ARastrojo/Metagenomics/blob/main/images/underconstruction.svg|Under Construction]]
