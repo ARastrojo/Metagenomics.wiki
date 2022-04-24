@@ -16,10 +16,5 @@ Although, performing a taxonomy classification of the reads could be considered 
 
 Grouping or binning is usually apply on reads or contigs, based on nucleotide composition frequencies or coverages/co-abundances, to create cluster of reads/contigs belonging to different species, which can then be taxonomy classified. Other more complex programs such as MetaBat or CONCOT are specially design to perfom reads/contigs binning ([Evaluating metagenomic binning tools paper](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-020-03667-3)).
 
-![MetaBat_pipeline.png](https://github.com/ARastrojo/Metagenomics/blob/main/images/https://github.com/ARastrojo/Metagenomics/blob/main/images/)
-Image taking from [MetaBat paper] (https://peerj.com/articles/1165/)
-
-
-### Under construction
-
-[[https://github.com/ARastrojo/Metagenomics/blob/main/images/underconstruction.svg|Under Construction]]
+![MetaBat_pipeline](https://github.com/ARastrojo/Metagenomics/blob/main/images/MetaBat_pipeline.png)
+Image taking from [MetaBat paper](https://peerj.com/articles/1165/).
