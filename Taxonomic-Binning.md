@@ -151,12 +151,8 @@ use “Normalized Counts”.
 
 Follow the workflow of this tutorial for the taxonomic binning of the virome reads used as homework in the unit_3.
 
-1.- Create an Excel or LibreOffice document with the taxonomic composition (at family
-level) of the virome.
+Write a brief summary describing the bioinformatic pipeline you have followed (trimming, decontamination, improve in quality, number of reads remove in each step, etc.) and the most relevant results (two figures maximun) with the taxonomy assessment of the virome at family level.
 
-2.- Write a short report of two pages in English or in Spanish with the most
-relevant results (two figures maximun) with the taxonomy assessment of the virome at family level. Discuss about the sample origin and compare the most abundant hits with the taxonomy of the most abundant contigs (Blastx in NCBI).
+<!-- Discuss about the sample origin and compare the most abundant hits with the taxonomy of the most abundant contigs (Blastx in NCBI). -->
 
-3.-Join this file with that of the unit\_3 homework and submit it in pdf format as a task in Moodle\_unit_4.
-
-Deadline: 7th May.
+Deadline: 20th May.
