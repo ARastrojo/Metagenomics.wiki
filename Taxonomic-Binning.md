@@ -151,6 +151,8 @@ use “Normalized Counts”.
 
 Follow the workflow of this tutorial for the taxonomic binning of the virome reads used as homework in the unit_3.
 
+> Reads from unit_3 homework are paired_end reads. To perform this task you can do it in several ways; joining all decontaminated and QF reads and then running DIAMOND or running DIAMOND using boths files and then join DIAMOND output, etc..
+
 Write a brief summary describing the bioinformatic pipeline you have followed (trimming, decontamination, improve in quality, number of reads remove in each step, etc.) and the most relevant results (two figures maximun) with the taxonomy assessment of the virome at family level.
 
 <!-- Discuss about the sample origin and compare the most abundant hits with the taxonomy of the most abundant contigs (Blastx in NCBI). -->
