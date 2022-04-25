@@ -361,7 +361,7 @@ Take a look to the report.pdf/report.html (also report.txt):
 
 ## 4. Homework
 
-Repeat all the steps with a viral metagenome from a human saliva sample (Virome.zip in Unit 3 of Moodle). Compare different _de novo assemblies_ options (try _--meta--) or different _kmer_ values. You must perform at least 3 different assemblies. Write a brief summary describing the bioinformatic pipeline you have followed (trimming, decontamination, improve in quality, number of reads remove in each step, etc.). Compare different _de novo assemblies_ with QUAST and choose the best base on the obtained metrics. 
+Repeat all the steps with a viral metagenome from a human saliva sample (Virome.zip in Unit 3 of Moodle). Compare different _de novo assemblies_ options (try _--meta--) or different _kmer_ values. You must perform at least 3 different assemblies. Write a brief summary describing the bioinformatic pipeline you have followed (trimming, decontamination, improve in quality, number of reads remove in each step, etc.). Compare different _de novo assemblies_ with QUAST and choose the best based on the obtained metrics. 
 
 > NOTE: In the quality filtering step, modify the MINLEN argument considering the original read length. Consider that reads with a minimum of 50% of the average original size are ok for subsequent analyses.
 
