@@ -133,6 +133,12 @@ Click on Next and Load the Accession mapping file (unzipped).
 
 Then click on “Apply”
 
+
+**Results**
+
+![megan1](https://user-images.githubusercontent.com/13121779/165253205-f54ebf09-09b1-4461-8f32-74be2af90aaa.png)
+
+
 Once you have the graphical overview of the taxomomic composition of viruses in the saliva virome and microbiome explore MEGAN6 options:
 1. Change the taxonomic level in “Rank” to Genera, Species or Family (Tree > Rank).
 2. Expand or collapse the tree or change the tree format
@@ -142,6 +148,10 @@ Once you have the graphical overview of the taxomomic composition of viruses in 
 mouse button. Select “Inspect” option.
 6. We can change LCA parameters in Options and increase the minimal score to 60 and low the max e-value allow to 10<sup>-10</sup> and the min complexity to 0.5 in order to reduce false positive alignments.
 7. Compare the two blast taxonomy compositions together in File/Compare and use “Normalized Counts”.
+
+**Results: Family level and with the number of reads**
+
+![megan2](https://user-images.githubusercontent.com/13121779/165253366-6b97baa5-436e-432f-a718-0c7e643e8bc8.png)
 
 ## 4. HOMEWORK
 
