@@ -372,4 +372,11 @@ Repeat all the steps with a viral metagenome from a human saliva sample (Virome.
 | virome_R1.fastq | cd891dfc865f01c8f3923edd55dacde5 |
 | virome_R2.fastq | 28f0d0ace9fb45af8b2595cbc78fa2bd |
 
+> IMPORTANT: SPAdes uses a lot of RAM memory for the assembly and our the virtual machines only have 4 Gb of RAM. To avoid SPAdes to crash while trying different assemblies to should reduce de number on threads used by de assembler (-t 2) and the available amount of memory that SPAdes can used (-m 3).  
+
+```bash
+spades.py -t 2 -m 3 -1 R1.fastq -2 R2.fastq -o output_folder
+```
+
+
 Submit this document as a task to Moodle/Unit3 before 20th May.
