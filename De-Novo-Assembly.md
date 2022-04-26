@@ -367,4 +367,9 @@ Repeat all the steps with a viral metagenome from a human saliva sample (Virome.
 
 > NOTE: Importantly, you do not have a reference genome for a metagenome.
 
+| File name       | MD5                              |
+|-----------------|----------------------------------|
+| virome_R1.fastq | cd891dfc865f01c8f3923edd55dacde5 |
+| virome_R2.fastq | 28f0d0ace9fb45af8b2595cbc78fa2bd |
+
 Submit this document as a task to Moodle/Unit3 before 20th May.
