@@ -279,7 +279,7 @@ grep '>' ./ECTV_isolate/scaffolds.fasta
 | >NODE_8_length_102_cov_4.340426 | >NODE_6_length_102_cov_4.595745 |
 | >NODE_9_length_90_cov_11.514286 | >NODE_7_length_90_cov_11.685714 |
 
-OPTIONAL: I have writen an small Python script ([contigstats.py](https://github.com/ARastrojo/Metagenomics/blob/main/contigstats.py)) that can be use to obtain a quick view of the assembly stats. It calculates the number of sequences in a fasta file, the minimun/mean/maximun sequence length and [N50 parameter](https://en.wikipedia.org/wiki/N50,_L50,_and_related_statistics)(_Wikipedia: "Given a set of contigs, the N50 is defined as the sequence length of the shortest contig at 50% of the total genome length."_).
+OPTIONAL: I have writen an small Python script ([contigstats.py](https://github.com/ARastrojo/Metagenomics/blob/main/contigstats.py)) that can be use to obtain a quick view of the assembly stats. It calculates the number of sequences in a fasta file, the minimun/mean/maximun sequence length and [N50 parameter](https://en.wikipedia.org/wiki/N50,_L50,_and_related_statistics) (_Wikipedia: "Given a set of contigs, the N50 is defined as the sequence length of the shortest contig at 50% of the total genome length."_).
 
 ```bash
 python contigstats.py ECTV_*/*.fasta
@@ -361,7 +361,7 @@ Take a look to the report.pdf/report.html (also report.txt):
 
 ## 4. Homework
 
-Repeat all the steps with a viral metagenome from a human saliva sample (Virome.zip in Unit 3 of Moodle). Compare different _de novo assemblies_ options (try _--meta--) or different _kmer_ values. You must perform at least 3 different assemblies. Write a brief summary describing the bioinformatic pipeline you have followed (trimming, decontamination, improve in quality, number of reads remove in each step, etc.). Compare different _de novo assemblies_ with QUAST and choose the best based on the obtained metrics. 
+Repeat all the steps with a viral metagenome from a human saliva sample (Virome.zip in Unit 3 of Moodle). Compare different _de novo assemblies_ options (try _--meta--) or different _kmer_ values. You must perform at least 3 different assemblies. Write a brief summary describing the bioinformatic pipeline you have followed (trimming, decontamination, improve in quality, number of reads remove in each step, etc.). Compare different _de novo assemblies_ with QUAST and choose the best based on the obtained metrics (smaller number of contigs, higher N50, smaller L50, longest total assembly length, etc.). 
 
 > NOTE: In the quality filtering step, modify the MINLEN argument considering the original read length. Consider that reads with a minimum of 50% of the average original size are ok for subsequent analyses.
 
