@@ -118,7 +118,7 @@ To run MEGAN write MEGAN a in terminal window
 
 Click File --> Import From Blast
 
-![Captura de pantalla 2022-04-25 170040](https://user-images.githubusercontent.com/13121779/165116532-436f77bc-e243-44da-87da-f019761eacbd.png)
+![ImportBlast](https://user-images.githubusercontent.com/13121779/165252122-9cbca60a-c9c9-4764-aef7-7df5332c6ea0.png)
 
 To specify the BLAST output file, click on the folder at the right and in the new window (choose “All files” and select the
 diamond blast tabular file ending in .m8). 
@@ -129,7 +129,7 @@ Load also the original reads (in fastq format) used for the Blastx.
 
 Click on Next and Load the Accession mapping file (unzipped). 
 
-![Captura de pantalla 2022-04-25 170707](https://user-images.githubusercontent.com/13121779/165117918-aaf57afc-a942-4fec-8c94-53c88fe60243.png)
+![MappingFile](https://user-images.githubusercontent.com/13121779/165117918-aaf57afc-a942-4fec-8c94-53c88fe60243.png)
 
 Then click on “Apply”
 
