@@ -139,7 +139,7 @@ Then click on “Apply”
 ![megan1](https://user-images.githubusercontent.com/13121779/165253205-f54ebf09-09b1-4461-8f32-74be2af90aaa.png)
 
 
-Once you have the graphical overview of the taxomomic composition of viruses in the saliva virome and microbiome explore MEGAN6 options:
+Once you have the graphical overview of the taxomomic composition of the reads from the example virome we can explore MEGAN6 options:
 1. Change the taxonomic level in “Rank” to Genera, Species or Family (Tree > Rank).
 2. Expand or collapse the tree or change the tree format
 3. In the Tree tab, choose “Show Number of Summarized”
@@ -155,9 +155,9 @@ mouse button. Select “Inspect” option.
 
 ## 4. HOMEWORK
 
-Follow the workflow of this tutorial for the taxonomic binning of the virome reads used as homework in the unit_3.
+Follow the workflow of this tutorial for the taxonomic binning of the virome reads and contigs used as homework in the unit_3.
 
-> Reads from unit_3 homework are paired_end reads. To perform this task you can do it in several ways; joining all decontaminated and QF reads and then running DIAMOND or running DIAMOND using boths files and then join DIAMOND output, etc..
+> Reads from unit_3 homework are paired_end reads. To perform this task you can do it in several ways; joining all decontaminated and QF reads and then run DIAMOND or run DIAMOND using both files and then join DIAMOND outputs, etc..
 
 Write a brief summary describing the bioinformatic pipeline you have followed (trimming, decontamination, improve in quality, number of reads remove in each step, etc.) and the most relevant results (two figures maximun) with the taxonomy assessment of the virome at family level.
 
