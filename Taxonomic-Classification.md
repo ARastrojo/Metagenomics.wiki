@@ -59,7 +59,7 @@ diamond makedb --in viral.protein.faa -d viralproteins
 
 This will create a binary DIAMOND database file with the name: viralproteins.dmnd
 
-Sometimes this library is required: sudo apt install libnss-db
+<!--Sometimes this library is required: sudo apt install libnss-db-->
 
 ### 2.3. Then proceed with the alignment task using the blastx command:
 
@@ -147,7 +147,7 @@ Once you have the graphical overview of the taxomomic composition of viruses in 
 5. Check the alignments from a specific taxon by clicking on that with the right
 mouse button. Select “Inspect” option.
 6. We can change LCA parameters in Options and increase the minimal score to 60 and low the max e-value allow to 10<sup>-10</sup> and the min complexity to 0.5 in order to reduce false positive alignments.
-7. Compare the two blast taxonomy compositions together in File/Compare and use “Normalized Counts”.
+<!--7. Compare the two blast taxonomy compositions together in File/Compare and use “Normalized Counts”.-->
 
 **Results: Family level and with the number of reads**
 
