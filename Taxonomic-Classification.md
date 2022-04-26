@@ -140,13 +140,9 @@ Once you have the graphical overview of the taxomomic composition of viruses in 
 4. We can copy data by clicking on Options/List Summary, paste de data in LibreOffice or Excel using “:” to divide data in columns.
 5. Check the alignments from a specific taxon by clicking on that with the right
 mouse button. Select “Inspect” option.
-6. We can change LCA parameters in Options and increase the minimal score to 60
-and low the max e-value allow to 10-10 and the min complexity to 0.5 in order to
-reduce false positive alignments.
-7. Compare the two blast taxonomy compositions together in File/Compare and
-use “Normalized Counts”.
+6. We can change LCA parameters in Options and increase the minimal score to 60 and low the max e-value allow to 10<sup>-10</sup> and the min complexity to 0.5 in order to reduce false positive alignments.
+7. Compare the two blast taxonomy compositions together in File/Compare and use “Normalized Counts”.
 
-     
 ## 4. HOMEWORK
 
 Follow the workflow of this tutorial for the taxonomic binning of the virome reads used as homework in the unit_3.
