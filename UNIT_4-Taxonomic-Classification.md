@@ -39,7 +39,7 @@ Download viral protein database files from NCBI: https://ftp.ncbi.nlm.nih.gov/re
 * viral.4.protein.faa.gz
 
 
-![Screenshot 2022-04-25 at 16-55-04 Index of _refseq_release_viral](https://user-images.githubusercontent.com/13121779/165115449-6a8145df-7c4c-489e-9c86-4e2af1b0aee3.png)
+![REFSEQ_VIRAL_SEQUENCES](https://user-images.githubusercontent.com/13121779/165115449-6a8145df-7c4c-489e-9c86-4e2af1b0aee3.png)
 
 
 Move the files to Documentos/unit_4, extract the fasta files with “gunzip” and joined them into a single file:
