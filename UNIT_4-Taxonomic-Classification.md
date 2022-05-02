@@ -147,7 +147,6 @@ Once you have the graphical overview of the taxomomic composition of the reads f
 5. Check the alignments from a specific taxon by clicking on that with the right
 mouse button. Select “Inspect” option.
 6. We can change LCA parameters in Options and increase the minimal score to 60 and low the max e-value allow to 10<sup>-10</sup> and the min complexity to 0.5 in order to reduce false positive alignments.
-<!--7. Compare the two blast taxonomy compositions together in File/Compare and use “Normalized Counts”.-->
 
 **Results: Family level and with the number of reads**
 
@@ -161,6 +160,6 @@ Follow the workflow of this tutorial for the taxonomic binning of the virome rea
 
 Write a brief summary describing the bioinformatic pipeline you have followed (trimming, decontamination, improve in quality, number of reads remove in each step, etc.) and the most relevant results (two figures maximun) with the taxonomy assessment of the virome at family level.
 
-<!-- Discuss about the sample origin and compare the most abundant hits with the taxonomy of the most abundant contigs (Blastx in NCBI). -->
+**Optional: run the same analysis but using the assembled contigs and try to compare the results using MEGAN (File/Compare and load both rma6 files created while making the individual analysis).
 
 Deadline: 20th May.
