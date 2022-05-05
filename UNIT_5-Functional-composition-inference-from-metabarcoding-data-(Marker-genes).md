@@ -31,23 +31,10 @@ In your working directory you should have an OTU table called "otus.biom" and a 
 |:---------:|:-------------:|-----------|
 | 9Y-June1  |    Healthy    | 1_Young   |
 | 10Y-June1 |    Healthy    | 1_Young   |
-| 8Y-May23  | Healthy       | 1_Young   |
-| 10Y-May23 | Healthy       | 1_Young   |
-| 6Y-June1  | Healthy       | 1_Young   |
-| 9Y-May23  | Healthy       | 1_Young   |
-| Y7-Aug14  | Healthy       | 1_Young   |
-| Y7-Aug15  | Healthy       | 1_Young   |
-| 6Y-May23  | Healthy       | 1_Young   |
+| [...]| [...]| [...] |
 | M11-Aug14 | Sick          | 2_Mid     |
 | M11-Aug15 | Sick          | 2_Mid     |
-| M11-Jul13 | Sick          | 2_Mid     |
-| 11M-May23 | Sick          | 2_Mid     |
-| M13-Jul13 | Sick          | 2_Mid     |
-| 13M-May23 | Sick          | 2_Mid     |
-| 2E-Aug14  | Healthy       | 3_Old     |
-| 2E-Aug15  | Healthy       | 3_Old     |
-| 2E-May24  | Healthy       | 3_Old     |
-| 4E-June1  | Healthy       | 3_Old     |
+| [...]  | [...] | [...] |
 | 1E-Aug16  | Healthy       | 3_Old     |
 | 1E-May23  | Healthy       | 3_Old     |
 
@@ -150,5 +137,20 @@ biom convert -i ko_predictions.biom -o ko_predictions.txt --to-tsv --header-key 
 | K01362  | 3587     | 3559      | 3868     | 3428      | 3872     | 3462     | […] | 2616     | 3133     | 3457     | 2212     | None                                                         |
 | K02249  | 0        | 0         | 0        | 0         | 0        | 0        | […] | 0        | 0        | 0        | 0        | competence protein ComGG                                     |
 | K05841  | 0        | 0         | 0        | 0         | 0        | 0        | […] | 0        | 0        | 0        | 0        | sterol 3beta-glucosyltransferase [EC:2.4.1.173]              |
+
+> Note: Default predictions from PICRUSt are based on KOs (KEGG Orthologs) but PICRUSt can also use COGs and Rfams databases.
+
+PICRUSt can also collapse KOs to KEGG Pathways. Note that one KO can map to many KEGG Pathways so a simple mapping wouldn't work here. Instead, we use the PICRUSt script "categorize_by_function.py":
+
+```bash
+categorize_by_function.py -i ko_predictions.biom -c KEGG_Pathways -l 3 -o pathway_predictions.biom
+```
+
+Again lets look at the output:
+
+```bash
+biom convert -i pathway_predictions.biom -o pathway_predictions.txt --to-tsv --header-key KEGG_Pathways
+```
+
 
 
