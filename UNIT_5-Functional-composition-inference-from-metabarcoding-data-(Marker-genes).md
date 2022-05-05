@@ -1,12 +1,71 @@
-# UNDER CONSTRUCTION
+# Functional composition inference from metabarcoding data (Marker genes)
 
-![UC](https://github.com/ARastrojo/Metagenomics/blob/main/images/underconstruction.svg)
+> This tutorial is based on [Morgan  Langille Lab's manual](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2016-PICRUSt-tutorial)
 
-<!--
+This page will walk you through the basic steps of using PICRUSt to make functional predictions (e.g. predicted metagenome) from your 16S data.
 
-Precalculated files downloaded from:
-http://kronos.pharmacology.dal.ca/public_files/picrust/picrust_precalculated_v1.1.1/13_5/
+It uses an OTU table that has already been generated for use with PICRUSt (using QIIME2 and the closed-reference OTU picking protocolo). The data we will be using in this tutorial comes from the stool of three groups of mice that are of different ages (e.g. young, middle, and old).
 
+
+## 1. Preparing data
+
+### 1.1. Create a new directory that will store all of the files created in this tutorial:
+
+```bash
+mkdir -p /home/${USER}/Documents/unit_5
+cd /home/${USER}/Documents/unit_5
+```
+
+### 1.2. Download dataset and unzip:
+
+```bash
+wget https://dauam-my.sharepoint.com/:u:/g/personal/alberto_rastrojo_uam_es/EZEgeO_CfCVPtUiaEMdEziAByibVL2w0aYIIw_2W1L3RIQ?download=1 -O picrust_example.zip
+unzip picrust_example.zip
+``` 
+
+In your working directory you should have an OTU table called "otus.biom" and a mapping file "map.tsv". The OTU table has been produced within QIIME using the greengenes reference database. The mapping file is just a tab-delimited text file that has sample ids in the first column and a couple of additional columns with metadata for each sample.
+
+>map.tsv
+
+| #SampleID | Disease_state | Age_Group |
+|:---------:|:-------------:|-----------|
+| 9Y-June1  |    Healthy    | 1_Young   |
+| 10Y-June1 |    Healthy    | 1_Young   |
+| 8Y-May23  | Healthy       | 1_Young   |
+| 10Y-May23 | Healthy       | 1_Young   |
+| 6Y-June1  | Healthy       | 1_Young   |
+| 9Y-May23  | Healthy       | 1_Young   |
+| Y7-Aug14  | Healthy       | 1_Young   |
+| Y7-Aug15  | Healthy       | 1_Young   |
+| 6Y-May23  | Healthy       | 1_Young   |
+| M11-Aug14 | Sick          | 2_Mid     |
+| M11-Aug15 | Sick          | 2_Mid     |
+| M11-Jul13 | Sick          | 2_Mid     |
+| 11M-May23 | Sick          | 2_Mid     |
+| M13-Jul13 | Sick          | 2_Mid     |
+| 13M-May23 | Sick          | 2_Mid     |
+| 2E-Aug14  | Healthy       | 3_Old     |
+| 2E-Aug15  | Healthy       | 3_Old     |
+| 2E-May24  | Healthy       | 3_Old     |
+| 4E-June1  | Healthy       | 3_Old     |
+| 1E-Aug16  | Healthy       | 3_Old     |
+| 1E-May23  | Healthy       | 3_Old     |
+
+### 1.3. Download pre-computed database files
+
+In our virtual machines, to save disk space, the database files are not included.
+
+Precomputed files can be download manually from [PICRUSt webpage](https://picrust.github.io/picrust/picrust_precalculated_files.html)
+Then, check MD5 hashes (see below) and move downloaded files to /home/bgm/miniconda3/envs/picrust/lib/python2.7/site-packages/picrust/data/ (folder should be created).
+
+or by using the PICRUSt script:
+
+```bash
+conda activate picrust
+download_picrust_files.py
+```
+
+or by using the following command:
 
 ```bash
 mkdir /home/bgm/miniconda3/envs/picrust/lib/python2.7/site-packages/picrust/data/
@@ -14,9 +73,11 @@ wget https://dauam-my.sharepoint.com/:u:/g/personal/alberto_rastrojo_uam_es/EU7u
 wget https://dauam-my.sharepoint.com/:u:/g/personal/alberto_rastrojo_uam_es/Ec8MzLpq4KZIsgnSzxGTkecBOMJjXx5HV9oo0XKjxBHQBg?download=1 -O cog_13_5_precalculated.tab.gz
 wget https://dauam-my.sharepoint.com/:u:/g/personal/alberto_rastrojo_uam_es/EcL2LXSoksdLheFIMMpxTSABDzQNZi7HYbpnVLmEG0iD7w?download=1 -O ko_13_5_precalculated.tab.gz
 wget https://dauam-my.sharepoint.com/:u:/g/personal/alberto_rastrojo_uam_es/EXc8EnKzMixPhDi_29Fw_UYBMsCYpedSIDdxdHjbYA4zJA?download=1 -O rfam_13_5_precalculated.tab.gz
-# Check MD5 hashes
+# Check MD5 hashes before moving to the picrust folder
 cp *precalculated.tab.gz /home/bgm/miniconda3/envs/picrust/lib/python2.7/site-packages/picrust/data/
 ```
+
+> In any case check your downloades files using MD5 hashes:
 
 | File | MD5 |
 | --- | --- |
@@ -25,6 +86,44 @@ cp *precalculated.tab.gz /home/bgm/miniconda3/envs/picrust/lib/python2.7/site-pa
 | ko_13_5_precalculated.tab.gz | 8220d5b3f48af4a86c1542973a365500 |
 | rfam_13_5_precalculated.tab.gz | f2c9fed80369243806f8aa970b6e0182 |
 
+## 2. Running PICRUSt
+
+PICRUSt environmnent should be active (if you did not do it before while downloading the database files)
+
+```bash
+conda activate picrust
+```
+
+The first step is to correct the OTU table based on the predicted 16S copy number for each organism in the OTU table:
+
+```bash
+normalize_by_copy_number.py -i otus.biom -o otus_corrected.biom 
+```
+Note that this is just a normal OTU table which then could be used with all other tools.
+If you want to look at the before and after correction you can use the biom tools to convert it to plain text:
+
+```bash
+biom convert -i otus_corrected.biom -o otus_corrected.txt --to-tsv --header-key taxonomy
+biom convert -i otus.biom -o otus.txt --to-tsv --header-key taxonomy
+```
+
+> otus.txt  
+
+| # Constructed from biom file |          |           |          |           |          |          |          |          |          |           |       |
+|------------------------------|----------|-----------|----------|-----------|----------|----------|----------|----------|----------|-----------|-------|
+| #OTU ID                      | 9Y-June1 | 10Y-June1 | 8Y-May23 | 10Y-May23 | 6Y-June1 | 9Y-May23 | Y7-Aug14 | Y7-Aug15 | 6Y-May23 | M11-Aug14 | [...] |
+| 181348                       | 1.0      | 0.0       | 0.0      | 0.0       | 0.0      | 1.0      | 0.0      | 0.0      | 1.0      | 0.0       | [...] |
+| 318732                       | 0.0      | 0.0       | 1.0      | 0.0       | 0.0      | 0.0      | 0.0      | 0.0      | 2.0      | 5.0       | [...] |
+| 244484                       | 0.0      | 0.0       | 0.0      | 2.0       | 0.0      | 1.0      | 0.0      | 1.0      | 4.0      | 0.0       | [...] |
+| [...]                        |          |           |          |           |          |          |          |          |          |           |       |
 
 
--->
+> otus_corrected.txt
+
+| #OTU ID | 9Y-June1       | 10Y-June1 | 8Y-May23       | 10Y-May23 | 6Y-June1 | 9Y-May23       | Y7-Aug14 | Y7-Aug15 | 6Y-May23       | M11-Aug14     | [...] |
+|---------|----------------|-----------|----------------|-----------|----------|----------------|----------|----------|----------------|---------------|-------|
+| 181348  | 0.333333333333 | 0.0       | 0.0            | 0.0       | 0.0      | 0.333333333333 | 0.0      | 0.0      | 0.333333333333 | 0.0           | [...] |
+| 318732  | 0.0            | 0.0       | 0.333333333333 | 0.0       | 0.0      | 0.0            | 0.0      | 0.0      | 0.666666666667 | 1.66666666667 | [...] |
+| 244484  | 0.0            | 0.0       | 0.0            | 1.0       | 0.0      | 0.5            | 0.0      | 0.5      | 2.0            | 0.0           | [...] |
+| (etc.)  | 0.0            | 0.0       | 0.0            | 2.0       | 0.0      | 1.0            | 0.0      | 1.0      | 4.0            | 0.0           | [...] |
+| [...]   |                |           |                |           |          |                |          |          |                |               | [...] |
