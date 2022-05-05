@@ -2,16 +2,13 @@
 
 > Original paper: _Langille, M. G. I., Zaneveld, J., Caporaso, J. G., McDonald, D., Knights, D., Reyes, J. A., Clemente, J. C., Burkepile, D. E., Vega Thurber, R. L., Knight, R., Beiko, R. G., & Huttenhower, C. (2013). Predictive functional profiling of microbial communities using 16S rRNA marker gene sequences. Nature Biotechnology, 31(9), 814–821._
 
-
 > This tutorial is based on [Morgan  Langille Lab's manual](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2016-PICRUSt-tutorial)
 
-
-> Another good tutorial with many links to related analysis can be found in [PICRUSt](https://picrust.github.io/picrust/tutorials/metagenome_prediction.html#metagenome-prediction-tutorial) page
+> Another good tutorial with many links to related analysis can be found in [PICRUSt webpage](https://picrust.github.io/picrust/tutorials/metagenome_prediction.html#metagenome-prediction-tutorial)
 
 This page will walk you through the basic steps of using PICRUSt to make functional predictions (e.g. predicted metagenome) from your 16S data.
 
 It uses an OTU table that has already been generated for use with PICRUSt (using QIIME2 and the closed-reference OTU picking protocolo, and [Greengenes](https://greengenes.secondgenome.com/) database). The data we are going to use in this tutorial comes from the stool of three groups of mice that are of different ages (young, middle, and old).
-
 
 ## 1. Preparing data
 
@@ -48,7 +45,7 @@ In your working directory you should have an OTU table called "otus.biom" and a 
 
 In our virtual machines, to save disk space, the database files are not included.
 
-Precomputed files can be download manually from [PICRUSt webpage](https://picrust.github.io/picrust/picrust_precalculated_files.html)
+Precomputed files can be download manually from [PICRUSt webpage](https://picrust.github.io/picrust/picrust_precalculated_files.html). 
 Then, check MD5 hashes (see below) and move downloaded files to /home/bgm/miniconda3/envs/picrust/lib/python2.7/site-packages/picrust/data/ (folder should be created).
 
 ![imagen](https://user-images.githubusercontent.com/13121779/166954986-90a929c5-8c54-47ec-a870-345cb651fde1.png)
