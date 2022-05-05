@@ -152,5 +152,13 @@ Again lets look at the output:
 biom convert -i pathway_predictions.biom -o pathway_predictions.txt --to-tsv --header-key KEGG_Pathways
 ```
 
-
+| #OTU ID | 9Y-June1 | 10Y-June1 | 8Y-May23 | 10Y-May23 | 6Y-June1 | 9Y-May23 | […] | 2E-May24 | 4E-June1 | 1E-Aug16 | 1E-May23 | KEGG_Description                                             |
+|---------|----------|-----------|----------|-----------|----------|----------|-----|----------|----------|----------|----------|--------------------------------------------------------------|
+| K01365  | 0        | 0         | 0        | 0         | 0        | 0        | […] | 0        | 0        | 0        | 0        | cathepsin L [EC:3.4.22.15]                                   |
+| K01364  | 0        | 0         | 0        | 0         | 0        | 0        | […] | 0        | 0        | 0        | 0        | streptopain [EC:3.4.22.10]                                   |
+| K01361  | 18       | 20        | 9        | 4         | 11       | 4        | […] | 15       | 17       | 8        | 9        | lactocepin [EC:3.4.21.96]                                    |
+| K01360  | 0        | 0         | 0        | 0         | 0        | 0        | […] | 0        | 0        | 0        | 0        | proprotein convertase subtilisin/kexin type 2 [EC:3.4.21.94] |
+| K01362  | 3587     | 3559      | 3868     | 3428      | 3872     | 3462     | […] | 2616     | 3133     | 3457     | 2212     | None                                                         |
+| K02249  | 0        | 0         | 0        | 0         | 0        | 0        | […] | 0        | 0        | 0        | 0        | competence protein ComGG                                     |
+| K05841  | 0        | 0         | 0        | 0         | 0        | 0        | […] | 0        | 0        | 0        | 0        | sterol 3beta-glucosyltransferase [EC:2.4.1.173]              |
 
