@@ -1,4 +1,7 @@
-# Functional composition inference from metabarcoding data (Marker genes)
+# PICRUSt: Functional composition inference from metabarcoding data (Marker genes)
+
+> Original paper: _Langille, M. G. I., Zaneveld, J., Caporaso, J. G., McDonald, D., Knights, D., Reyes, J. A., Clemente, J. C., Burkepile, D. E., Vega Thurber, R. L., Knight, R., Beiko, R. G., & Huttenhower, C. (2013). Predictive functional profiling of microbial communities using 16S rRNA marker gene sequences. Nature Biotechnology, 31(9), 814–821._
+
 
 > This tutorial is based on [Morgan  Langille Lab's manual](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2016-PICRUSt-tutorial)
 
@@ -44,6 +47,8 @@ In our virtual machines, to save disk space, the database files are not included
 
 Precomputed files can be download manually from [PICRUSt webpage](https://picrust.github.io/picrust/picrust_precalculated_files.html)
 Then, check MD5 hashes (see below) and move downloaded files to /home/bgm/miniconda3/envs/picrust/lib/python2.7/site-packages/picrust/data/ (folder should be created).
+
+![imagen](https://user-images.githubusercontent.com/13121779/166954986-90a929c5-8c54-47ec-a870-345cb651fde1.png)
 
 or by using the PICRUSt script:
 
