@@ -5,9 +5,12 @@
 
 > This tutorial is based on [Morgan  Langille Lab's manual](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2016-PICRUSt-tutorial)
 
+
+> Another good tutorial with many links to related analysis can be found in [PICRUSt](https://picrust.github.io/picrust/tutorials/metagenome_prediction.html#metagenome-prediction-tutorial) page
+
 This page will walk you through the basic steps of using PICRUSt to make functional predictions (e.g. predicted metagenome) from your 16S data.
 
-It uses an OTU table that has already been generated for use with PICRUSt (using QIIME2 and the closed-reference OTU picking protocolo). The data we will be using in this tutorial comes from the stool of three groups of mice that are of different ages (e.g. young, middle, and old).
+It uses an OTU table that has already been generated for use with PICRUSt (using QIIME2 and the closed-reference OTU picking protocolo, and [Greengenes](https://greengenes.secondgenome.com/) database). The data we are going to use in this tutorial comes from the stool of three groups of mice that are of different ages (young, middle, and old).
 
 
 ## 1. Preparing data
@@ -143,7 +146,7 @@ biom convert -i ko_predictions.biom -o ko_predictions.txt --to-tsv --header-key 
 | K02249  | 0        | 0         | 0        | 0         | 0        | 0        | […] | 0        | 0        | 0        | 0        | competence protein ComGG                                     |
 | K05841  | 0        | 0         | 0        | 0         | 0        | 0        | […] | 0        | 0        | 0        | 0        | sterol 3beta-glucosyltransferase [EC:2.4.1.173]              |
 
-> Note: Default predictions from PICRUSt are based on KOs (KEGG Orthologs) but PICRUSt can also use COGs and Rfams databases.
+> Note: Default predictions from PICRUSt are based on KOs (KEGG Orthologs) but PICRUSt can also use [COGs](https://www.ncbi.nlm.nih.gov/research/cog) (Clusters of Orthologous Genes) and [Rfams](https://rfam.xfam.org/) databases.
 
 PICRUSt can also collapse KOs to KEGG Pathways. Note that one KO can map to many KEGG Pathways so a simple mapping wouldn't work here. Instead, we use the PICRUSt script "categorize_by_function.py":
 
