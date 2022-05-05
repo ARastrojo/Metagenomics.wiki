@@ -109,9 +109,8 @@ biom convert -i otus.biom -o otus.txt --to-tsv --header-key taxonomy
 
 > otus.txt  
 
-| # Constructed from biom file |          |           |          |           |          |          |          |          |          |           |       |
+| #OTU ID | 9Y-June1       | 10Y-June1 | 8Y-May23       | 10Y-May23 | 6Y-June1 | 9Y-May23       | Y7-Aug14 | Y7-Aug15 | 6Y-May23       | M11-Aug14     | [...] |
 |------------------------------|----------|-----------|----------|-----------|----------|----------|----------|----------|----------|-----------|-------|
-| #OTU ID                      | 9Y-June1 | 10Y-June1 | 8Y-May23 | 10Y-May23 | 6Y-June1 | 9Y-May23 | Y7-Aug14 | Y7-Aug15 | 6Y-May23 | M11-Aug14 | [...] |
 | 181348                       | 1.0      | 0.0       | 0.0      | 0.0       | 0.0      | 1.0      | 0.0      | 0.0      | 1.0      | 0.0       | [...] |
 | 318732                       | 0.0      | 0.0       | 1.0      | 0.0       | 0.0      | 0.0      | 0.0      | 0.0      | 2.0      | 5.0       | [...] |
 | 244484                       | 0.0      | 0.0       | 0.0      | 2.0       | 0.0      | 1.0      | 0.0      | 1.0      | 4.0      | 0.0       | [...] |
@@ -125,5 +124,31 @@ biom convert -i otus.biom -o otus.txt --to-tsv --header-key taxonomy
 | 181348  | 0.333333333333 | 0.0       | 0.0            | 0.0       | 0.0      | 0.333333333333 | 0.0      | 0.0      | 0.333333333333 | 0.0           | [...] |
 | 318732  | 0.0            | 0.0       | 0.333333333333 | 0.0       | 0.0      | 0.0            | 0.0      | 0.0      | 0.666666666667 | 1.66666666667 | [...] |
 | 244484  | 0.0            | 0.0       | 0.0            | 1.0       | 0.0      | 0.5            | 0.0      | 0.5      | 2.0            | 0.0           | [...] |
-| (etc.)  | 0.0            | 0.0       | 0.0            | 2.0       | 0.0      | 1.0            | 0.0      | 1.0      | 4.0            | 0.0           | [...] |
 | [...]   |                |           |                |           |          |                |          |          |                |               | [...] |
+
+As you can see the otus_corrected.txt file has "normalized" the OTU table according to the PICRUSt 16S copy number predictions. 
+By looking at the differences between the two OTU files can you tell what the predicted 16S copy number is for OTU 181348? What about OTU 244484?
+
+Ok, now lets actually make our functional predictions of genes using KEGG Ortholog (KOs) and the corrected OTU table as input:
+
+```bash
+predict_metagenomes.py -i otus_corrected.biom -o ko_predictions.biom
+```
+
+The output from this prediction is a biom file containing the predicted set of gene (KOs) detected in each of the samples. We can check out these KO predictions again by converting the BIOM file first:
+
+```bash
+biom convert -i ko_predictions.biom -o ko_predictions.txt --to-tsv --header-key KEGG_Description   
+```
+
+| #OTU ID | 9Y-June1 | 10Y-June1 | 8Y-May23 | 10Y-May23 | 6Y-June1 | 9Y-May23 | […] | 2E-May24 | 4E-June1 | 1E-Aug16 | 1E-May23 | KEGG_Description                                             |
+|---------|----------|-----------|----------|-----------|----------|----------|-----|----------|----------|----------|----------|--------------------------------------------------------------|
+| K01365  | 0        | 0         | 0        | 0         | 0        | 0        | […] | 0        | 0        | 0        | 0        | cathepsin L [EC:3.4.22.15]                                   |
+| K01364  | 0        | 0         | 0        | 0         | 0        | 0        | […] | 0        | 0        | 0        | 0        | streptopain [EC:3.4.22.10]                                   |
+| K01361  | 18       | 20        | 9        | 4         | 11       | 4        | […] | 15       | 17       | 8        | 9        | lactocepin [EC:3.4.21.96]                                    |
+| K01360  | 0        | 0         | 0        | 0         | 0        | 0        | […] | 0        | 0        | 0        | 0        | proprotein convertase subtilisin/kexin type 2 [EC:3.4.21.94] |
+| K01362  | 3587     | 3559      | 3868     | 3428      | 3872     | 3462     | […] | 2616     | 3133     | 3457     | 2212     | None                                                         |
+| K02249  | 0        | 0         | 0        | 0         | 0        | 0        | […] | 0        | 0        | 0        | 0        | competence protein ComGG                                     |
+| K05841  | 0        | 0         | 0        | 0         | 0        | 0        | […] | 0        | 0        | 0        | 0        | sterol 3beta-glucosyltransferase [EC:2.4.1.173]              |
+
+
