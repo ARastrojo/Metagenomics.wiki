@@ -239,6 +239,28 @@ By default STAMP shows you a PCA analysis of the data using the first column of 
 
 ![imagen](https://user-images.githubusercontent.com/13121779/167133006-4720f156-1ade-48ec-a7fa-d1a0a23721e1.png)
 
+We are going to change the group field (top right) to "Age_Group":
+
+![imagen](https://user-images.githubusercontent.com/13121779/167134909-540fb5e7-17c3-459c-8da3-a65dff2d6d6c.png)
+
+You can see that 98.5% of the variability can be explain by PC1. When we group by age, young and old mice cluster together, while middle age mice form a separated cluster. Going back, we can see that the age do not have an important influence on the grouping, and that disease status is more relevant. 
+
+Now, we can explorer and test which pathways have significant differences. WE have to make some "clicks":
+1-Change Plot type to Box Plot
+2-Change Profile Level to "Level 3" which actually represents the KEGG Pathways
+3-Add Multiple testing correction (Bonferromi-Holm FDR)
+4-Click in "Show only active feature to remove non-significant results from the list
+
+![imagen](https://user-images.githubusercontent.com/13121779/167136827-6f29ffc4-2ad9-45c4-8912-bb5bc192b632.png)
+
+Now we can navigate through the feature that were statistically significant between the groups:
+
+For example, "Glycerophospholipid metabolims" is signicantly different in sick mice compare to healthy ones:
+ 
+![imagen](https://user-images.githubusercontent.com/13121779/167137124-423e21b8-2bfe-48ec-88f9-56f86b23a5ac.png)
+
+
+
 
 
 
