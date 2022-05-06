@@ -235,7 +235,12 @@ Click on File --> Load data
 
 You should load the "pathway_predictions.spf" file together with "map.tsv" containing the metadata of our dataset.
 
-By default
+By default STAMP shows you a PCA analysis of the data using the first column of the map file as grouping:
+
+![imagen](https://user-images.githubusercontent.com/13121779/167133006-4720f156-1ade-48ec-a7fa-d1a0a23721e1.png)
+
+
+
 
 
 
