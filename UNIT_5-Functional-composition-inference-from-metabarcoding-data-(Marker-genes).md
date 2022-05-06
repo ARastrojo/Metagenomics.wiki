@@ -298,17 +298,20 @@ metagenome_contributions.py -i otus_corrected.biom -o metagenome_contributions.t
 | K00998 | 9Y-June1 | 193359  | 1                  | 1.33                 | 1.33                  | 0.0005                      | 0.0000                          | k__Bacteria |  p__Bacteroidetes   |  c__Bacteroidia      |  o__Bacteroidales      |  f__S24-7               |  g__                |  s__            |
 | K00998 | 9Y-June1 | 528756  | 1                  | 1.33                 | 1.33                  | 0.0005                      | 0.0000                          | k__Bacteria |  p__Bacteroidetes   |  c__Bacteroidia      |  o__Bacteroidales      |  f__S24-7               |  g__                |  s__            |
 
-
+To explore the result data we can make uso of R and ggplot:
 
 ```{r}
 install.packege("ggplots2")
 library(ggplot2)
-setwd("C:/Users/AR.5020963/Downloads")
+setwd("~/Documents/unit_5")
 df <- read.table(file = 'metagenome_contributions.txt', sep = '\t', header = TRUE)
-ggplot(aes(y = ContributionPercentOfSample, x = Sample, fill = Order), data = df) + geom_bar( stat="identity")
-ggplot(aes(y = OTU, x = Gene, fill = Phylum), data = df) + geom_bar( stat="identity")
+ggplot(aes(y = ContributionPercentOfSample, x = Gene, fill = Phylum), data = df) + geom_bar( stat="identity")
 ```
+![imagen](https://user-images.githubusercontent.com/13121779/167165031-561ebe0c-d691-492f-80b8-3a0012d4dc9a.png)
 
+We can explore at different taxonomic level (Order, Family, Genus, etc.)
+
+***
 
 
 
