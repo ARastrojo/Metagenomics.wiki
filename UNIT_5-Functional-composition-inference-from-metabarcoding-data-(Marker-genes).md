@@ -8,7 +8,9 @@
 
 This page will walk you through the basic steps of using PICRUSt to make functional predictions (e.g. predicted metagenome) from your 16S data.
 
-It uses an OTU table that has already been generated for use with PICRUSt (using QIIME2 and the closed-reference OTU picking protocolo, and [Greengenes](https://greengenes.secondgenome.com/) database). The data we are going to use in this tutorial comes from the stool of three groups of mice that are of different ages (young, middle, and old).
+It uses an OTU table that has already been generated for use with PICRUSt (using QIIME2 and the [closed-reference OTU picking protocolo](https://picrust.github.io/picrust/tutorials/otu_picking.html), and [Greengenes](https://greengenes.secondgenome.com/) database). 
+
+The data we are going to use in this tutorial comes from the stool of three groups of mice that are of different ages (young, middle, and old).
 
 ## 1. Preparing data
 
@@ -164,3 +166,7 @@ biom convert -i pathway_predictions.biom -o pathway_predictions.txt --to-tsv --h
 | Adipocytokine signaling pathway                                 | 6486     | 6300      | 7408     | 6562      | […] | 7082     | 7654     | 5580     | Organismal Systems; Endocrine System; Adipocytokine signaling pathway                                                  |
 | African trypanosomiasis                                         | 28       | 25        | 40       | 42        | […] | 9        | 22       | 9        | Human Diseases; Infectious Diseases; African trypanosomiasis                                                           |
 | Alanine, aspartate and glutamate metabolism                     | 94807    | 90632     | 103163   | 103640    | […] | 98339    | 104441   | 115040   | Metabolism; Amino Acid Metabolism; Alanine, aspartate and glutamate metabolism                                         |
+
+
+
+
