@@ -171,17 +171,16 @@ iPATH3 creates a map with all metabolic genes present in our dataset:
 We can repeat the analysis but changind the "map" to check for antibiotic biosynthesis genes in our dataset:
 
 ![imagen](https://user-images.githubusercontent.com/13121779/167130197-78d3a179-9f4b-45c5-a4ac-a7c09e5e545c.png)
-This
+
+This is the new map:
 
 ![imagen](https://user-images.githubusercontent.com/13121779/167130261-bf47e867-1680-4cb5-bc54-b93bc7c32d57.png)
 
+Both maps are interactive and we can explore our data in detail. For instance, it seems that in our community there are not to much Tetracyclin related genes:
 
-
-
-
+![imagen](https://user-images.githubusercontent.com/13121779/167130616-4b2edd63-d505-45b1-b05e-9df394730458.png)
 
 ### 2.4. Pathways prediction
-
 
 
 PICRUSt can also collapse KOs to KEGG Pathways. Note that one KO can map to many KEGG Pathways so a simple mapping wouldn't work here. Instead, we use the PICRUSt script "categorize_by_function.py":
@@ -203,5 +202,30 @@ biom convert -i pathway_predictions.biom -o pathway_predictions.txt --to-tsv --h
 | Adipocytokine signaling pathway                                 | 6486     | 6300      | 7408     | 6562      | […] | 7082     | 7654     | 5580     | Organismal Systems; Endocrine System; Adipocytokine signaling pathway                                                  |
 | African trypanosomiasis                                         | 28       | 25        | 40       | 42        | […] | 9        | 22       | 9        | Human Diseases; Infectious Diseases; African trypanosomiasis                                                           |
 | Alanine, aspartate and glutamate metabolism                     | 94807    | 90632     | 103163   | 103640    | […] | 98339    | 104441   | 115040   | Metabolism; Amino Acid Metabolism; Alanine, aspartate and glutamate metabolism                                         |
+
+
+### 2.5. Pathways statistical analysis (STAMP)
+
+Once we have the Pathways associated with the genes (KOs) in our dataset we can try to test if there is any differences in the pathways among the sample groups. To do that we are going to use [STAMP](https://beikolab.cs.dal.ca/software/STAMP), which is a dedicated program for this kind of data (metagenomics).
+
+However, to make use of STAMP we have to convert our predicted pathways data to an STAMP format. To do that we have to download a Python script from https://github.com/LangilleLab/microbiome_helper/blob/master/biom_to_stamp.py. 
+
+Go to the page, copy python code and create a new file using MousePad and save in unit_5 folder as biom_to_stamp.py. 
+
+Then, we can convert our data to be use in STAMP:
+
+```bash
+python biom_to_stamp.py -m KEGG_Pathways pathway_predictions.biom > pathway_predictions.spf
+```
+
+Now, to run STAMP, open a new terminal window/tab, and activate the specific environment and execute the program:
+
+```bash
+conda activate stamp
+STAMP
+```
+
+
+
 
 
