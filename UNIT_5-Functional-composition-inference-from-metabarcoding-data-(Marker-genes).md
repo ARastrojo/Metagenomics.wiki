@@ -225,7 +225,17 @@ conda activate stamp
 STAMP
 ```
 
+You will see the following window:
 
+![imagen](https://user-images.githubusercontent.com/13121779/167132128-d9629d80-13f7-4b3b-9ac8-1c2af41b684a.png)
+
+Click on File --> Load data
+
+![imagen](https://user-images.githubusercontent.com/13121779/167132264-3f2f8aea-b166-4cf6-a46c-15795384ff02.png)
+
+You should load the "pathway_predictions.spf" file together with "map.tsv" containing the metadata of our dataset.
+
+By default
 
 
 
