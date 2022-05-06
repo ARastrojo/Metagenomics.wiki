@@ -255,11 +255,47 @@ Now, we can explorer and test which pathways have significant differences. WE ha
 
 Now we can navigate through the feature that were statistically significant between the groups:
 
-For example, "Glycerophospholipid metabolims" is signicantly different in sick mice compare to healthy ones:
+For example, "Glycerophospholipid metabolism" is signicantly different in sick mice compare to healthy ones:
  
 ![imagen](https://user-images.githubusercontent.com/13121779/167137124-423e21b8-2bfe-48ec-88f9-56f86b23a5ac.png)
 
+### 2.6. Pathways statistical analysis (STAMP)
 
+To further analysis a pathway of interest among the significant ones, we can go to [KEGG webpage](https://www.genome.jp/kegg/) and search it:
+
+![imagen](https://user-images.githubusercontent.com/13121779/167138015-ec5637a3-d5b8-4e00-8eb6-05f8af88c64c.png)
+
+Then, click on "map00564" which is the ID of the pathway:
+
+![imagen](https://user-images.githubusercontent.com/13121779/167138095-77a424f9-c53a-4935-9a9e-3fc835fb506a.png)
+
+In the next page you can find general information of the pathway, the graphical map and the genes (KOs) included in it:
+
+![imagen](https://user-images.githubusercontent.com/13121779/167138286-7183910c-1376-4b5b-8d9a-d73538edc8de.png)
+
+Click on the Genes -> KEGG ORTHOLOGY (top right) to obtain the list of genes (KOs):
+
+![imagen](https://user-images.githubusercontent.com/13121779/167138483-1eac6295-7cb2-45ba-bd55-c3d64aa9f1d0.png)
+
+Copy the list to a MousePad text file and save it as "map00564.txt". Then, run the following command to obtain a file only containing a list of the genes implicated in the pathway:
+
+```bash
+cut -f 1 -d ' ' map00564.txt  > map00566_kos.txt
+```
+
+
+```bash
+metagenome_contributions.py -i otus_corrected.biom -o metagenome_contributions.txt -l map00546_kos.txt
+```
+
+```{r}
+install.packege("ggplots2")
+library(ggplot2)
+setwd("C:/Users/AR.5020963/Downloads")
+df <- read.table(file = 'metagenome_contributions.txt', sep = '\t', header = TRUE)
+ggplot(aes(y = ContributionPercentOfSample, x = Sample, fill = Order), data = df) + geom_bar( stat="identity")
+
+```
 
 
 
