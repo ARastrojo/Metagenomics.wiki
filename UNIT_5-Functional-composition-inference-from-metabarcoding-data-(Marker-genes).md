@@ -306,7 +306,7 @@ library(ggplot2)
 setwd("C:/Users/AR.5020963/Downloads")
 df <- read.table(file = 'metagenome_contributions.txt', sep = '\t', header = TRUE)
 ggplot(aes(y = ContributionPercentOfSample, x = Sample, fill = Order), data = df) + geom_bar( stat="identity")
-
+ggplot(aes(y = OTU, x = Gene, fill = Phylum), data = df) + geom_bar( stat="identity")
 ```
 
 
