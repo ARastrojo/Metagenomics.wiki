@@ -8,9 +8,7 @@
 
 This page will walk you through the basic steps of using PICRUSt to make functional predictions (e.g. predicted metagenome) from your 16S data.
 
-It uses an OTU table that has already been generated for use with PICRUSt (using QIIME2 and the [closed-reference OTU picking protocolo](https://picrust.github.io/picrust/tutorials/otu_picking.html), and [Greengenes](https://greengenes.secondgenome.com/) database). 
-
-The data we are going to use in this tutorial comes from the stool of three groups of mice that are of different ages (young, middle, and old).
+It uses an OTU table that has already been generated for use with PICRUSt (using QIIME2 and the closed-reference OTU picking protocolo, and [Greengenes](https://greengenes.secondgenome.com/) database). The data we are going to use in this tutorial comes from the stool of three groups of mice that are of different ages (young, middle, and old).
 
 ## 1. Preparing data
 
@@ -80,13 +78,16 @@ cp *precalculated.tab.gz /home/bgm/miniconda3/envs/picrust/lib/python2.7/site-pa
 | ko_13_5_precalculated.tab.gz | 8220d5b3f48af4a86c1542973a365500 |
 | rfam_13_5_precalculated.tab.gz | f2c9fed80369243806f8aa970b6e0182 |
 
-## 2. Running PICRUSt
+## 2. Running PICRUSt predictions 
 
 PICRUSt environmnent should be active (if you did not do it before while downloading the database files)
 
 ```bash
 conda activate picrust
 ```
+
+
+### 2.1. Normalizr 16S copy number
 
 The first step is to correct the OTU table based on the predicted 16S copy number for each organism in the OTU table:
 
@@ -123,6 +124,8 @@ biom convert -i otus.biom -o otus.txt --to-tsv --header-key taxonomy
 As you can see the otus_corrected.txt file has "normalized" the OTU table according to the PICRUSt 16S copy number predictions. 
 By looking at the differences between the two OTU files can you tell what the predicted 16S copy number is for OTU 181348? What about OTU 244484?
 
+### 2.2. Predicting functional genes
+
 Ok, now lets actually make our functional predictions of genes using KEGG Ortholog (KOs) and the corrected OTU table as input:
 
 ```bash
@@ -147,6 +150,40 @@ biom convert -i ko_predictions.biom -o ko_predictions.txt --to-tsv --header-key 
 
 > Note: Default predictions from PICRUSt are based on KOs (KEGG Orthologs) but PICRUSt can also use [COGs](https://www.ncbi.nlm.nih.gov/research/cog) (Clusters of Orthologous Genes) and [Rfams](https://rfam.xfam.org/) databases.
 
+
+### 2.3. Visualizing metabolic genes with iPATH3
+
+To visualize our predicted genes in a graphical way we can make use of [iPATH3](https://pathways.embl.de/). To do that, we need the list of KOs represented in our dataset:
+
+```bash
+cut -f 1 ko_predictions.txt > kos.txt
+```
+The open kos.txt with MousePad (Ubuntu text editor or other) and copy all KO IDs (except 2 first lines).
+Open [iPATH3 webpage](https://pathways.embl.de/) and click on "Metabolism".
+Paste your IDs in the bos at the upper right corner and click on "Submit data"
+
+![imagen](https://user-images.githubusercontent.com/13121779/167129595-68e719b2-f1ae-4af6-855f-ed8495c0bebf.png)
+
+iPATH3 creates a map with all metabolic genes present in our dataset: 
+
+![imagen](https://user-images.githubusercontent.com/13121779/167129768-be7f162d-0a9b-40ab-a8b6-3b15a27cc77e.png)
+
+We can repeat the analysis but changind the "map" to check for antibiotic biosynthesis genes in our dataset:
+
+![imagen](https://user-images.githubusercontent.com/13121779/167130197-78d3a179-9f4b-45c5-a4ac-a7c09e5e545c.png)
+This
+
+![imagen](https://user-images.githubusercontent.com/13121779/167130261-bf47e867-1680-4cb5-bc54-b93bc7c32d57.png)
+
+
+
+
+
+
+### 2.4. Pathways prediction
+
+
+
 PICRUSt can also collapse KOs to KEGG Pathways. Note that one KO can map to many KEGG Pathways so a simple mapping wouldn't work here. Instead, we use the PICRUSt script "categorize_by_function.py":
 
 ```bash
@@ -166,7 +203,5 @@ biom convert -i pathway_predictions.biom -o pathway_predictions.txt --to-tsv --h
 | Adipocytokine signaling pathway                                 | 6486     | 6300      | 7408     | 6562      | […] | 7082     | 7654     | 5580     | Organismal Systems; Endocrine System; Adipocytokine signaling pathway                                                  |
 | African trypanosomiasis                                         | 28       | 25        | 40       | 42        | […] | 9        | 22       | 9        | Human Diseases; Infectious Diseases; African trypanosomiasis                                                           |
 | Alanine, aspartate and glutamate metabolism                     | 94807    | 90632     | 103163   | 103640    | […] | 98339    | 104441   | 115040   | Metabolism; Amino Acid Metabolism; Alanine, aspartate and glutamate metabolism                                         |
-
-
 
 
