@@ -280,13 +280,25 @@ Click on the Genes -> KEGG ORTHOLOGY (top right) to obtain the list of genes (KO
 Copy the list to a MousePad text file and save it as "map00564.txt". Then, run the following command to obtain a file only containing a list of the genes implicated in the pathway:
 
 ```bash
-cut -f 1 -d ' ' map00564.txt  > map00566_kos.txt
+cut -f 1 -d ' ' map00564.txt | tr '\n' ','
 ```
 
+Now, using PICRUSt again, we can directly connect the OTUs that are contributing to each KO by using the ''metagenome_contributions.py'' script. Usually the choice of KO ids would be driven by KOs that you are interested in, or KOs that are statistically signficant across your sample groupings. In our case, we have selected the KOs belonging to a significant Pathway:
 
 ```bash
-metagenome_contributions.py -i otus_corrected.biom -o metagenome_contributions.txt -l map00546_kos.txt
+metagenome_contributions.py -i otus_corrected.biom -o metagenome_contributions.txt -l K00006,K00057,K00096,K00105,K00111,K00112,K00113,K00550,K00551,K00570,K00623,K00629,K00630,K00631,K00649,K00650,K00655,K00866,K00894,K00901,K00967,K00968,K00980,K00981,K00993,K00994,K00995,K00998,K00999,K01004,K01047,K01048,K01049,K01058,K01080,K01094,K01095,K01096,K01114,K01115,K01126,K01517,K01521,K01613,K03735,K03736,K04019,K05929,K05939,K06123,K06124,K06128,K06129,K06130,K06131,K06132,K06900,K07029,K07094,K08591,K08729,K08730,K08744,K13333,K13506,K13507,K13508,K13509,K13510,K13511,K13512,K13513,K13514,K13515,K13516,K13517,K13519,K13523,K13535,K13618,K13621,K13622,K13623,K13644,K14156,K14286,K14621,K14674,K14676,K15728,K16342,K16343,K16368,K16369,K16619,K16817,K16818,K16860,K17103,K17104,K17105,K17717,K17830,K18693,K18694,K18695,K18696,K18697,K19007,K19664,K19665,K22389,K22831,K24872,K25193
 ```
+
+| Gene   | Sample   | OTU     | GeneCountPerGenome | OTUAbundanceInSample | CountContributedByOTU | ContributionPercentOfSample | ContributionPercentOfAllSamples | Kingdom     | Phylum              | Class                | Order                  | Family                  | Genus               | Species         |
+|--------|----------|---------|--------------------|----------------------|-----------------------|-----------------------------|---------------------------------|-------------|---------------------|----------------------|------------------------|-------------------------|---------------------|-----------------|
+| K00998 | 9Y-June1 | 276629  | 1                  | 2.33                 | 2.33                  | 0.0008                      | 0.0000                          | k__Bacteria |  p__Bacteroidetes   |  c__Bacteroidia      |  o__Bacteroidales      |  f__S24-7               |  g__                |  s__            |
+| K00998 | 9Y-June1 | 186233  | 1                  | 0.80                 | 0.80                  | 0.0003                      | 0.0000                          | k__Bacteria |  p__Bacteroidetes   |  c__Bacteroidia      |  o__Bacteroidales      |  f__Porphyromonadaceae  |  g__Parabacteroides |  s__distasonis  |
+| K00998 | 9Y-June1 | 4306262 | 2                  | 7.50                 | 15.00                 | 0.0052                      | 0.0003                          | k__Bacteria |  p__Verrucomicrobia |  c__Verrucomicrobiae |  o__Verrucomicrobiales |  f__Verrucomicrobiaceae |  g__Akkermansia     |  s__muciniphila |
+| K00998 | 9Y-June1 | 553654  | 1                  | 0.25                 | 0.25                  | 0.0001                      | 0.0000                          | k__Bacteria |  p__Firmicutes      |  c__Clostridia       |  o__Clostridiales      |  f__Lachnospiraceae     |  g__                |  s__            |
+| K00998 | 9Y-June1 | 193359  | 1                  | 1.33                 | 1.33                  | 0.0005                      | 0.0000                          | k__Bacteria |  p__Bacteroidetes   |  c__Bacteroidia      |  o__Bacteroidales      |  f__S24-7               |  g__                |  s__            |
+| K00998 | 9Y-June1 | 528756  | 1                  | 1.33                 | 1.33                  | 0.0005                      | 0.0000                          | k__Bacteria |  p__Bacteroidetes   |  c__Bacteroidia      |  o__Bacteroidales      |  f__S24-7               |  g__                |  s__            |
+
+
 
 ```{r}
 install.packege("ggplots2")
